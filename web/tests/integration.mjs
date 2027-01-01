@@ -66,7 +66,8 @@ const merged=new Map(updated);for(const [name,blob] of discUpdate)merged.set(nam
 for(const [name,data] of retained){assert(!discUpdate.has(prefix+name),name);assert.deepEqual(new Uint8Array(await merged.get(prefix+name).arrayBuffer()),data,name);}
 assert.match(await discUpdate.get(prefix+'UPGRADE.txt').text(),/Do not delete or empty that folder first/);
 assert.equal([...updated.keys()].filter(p=>p.endsWith('.nro')).length,1);
-assert.equal(await sha256(await updated.get(prefix+'wotw_nx.nro').arrayBuffer()),release.files.find(f=>f.name==='runtime').sha256);
+assert.equal(await sha256(await updated.get(prefix+'wotw_nx.nro').arrayBuffer()),release.runtime.sha256);
+assert.equal(payload.build.method,'elf-to-nro');assert.equal(payload.build.fullSourceCompiled,false);
 const legacyFiles=[];
 async function visit(dir,relative=''){
  for(const e of await readdir(dir,{withFileTypes:true})){const name=relative+e.name;
@@ -83,12 +84,13 @@ const backupPrefix=backup.slice(0,backup.lastIndexOf('/')+1);
 for(const [file,source] of [['default.xbe','default.xbe'],['FONT.xmf','game/GFX/SFX/FONT.xmf']])assert.deepEqual(Buffer.from(await legacyUpdate.get(backupPrefix+file).arrayBuffer()),await readFile(path.join(legacy,source)));
 const zip=new ZipBuilder();for(const [name,blob] of entries)zip.add(name,blob,await crc32Blob(blob));
 const output=path.join(work,'private/browser-install.zip');await writeFile(output,new Uint8Array(await zip.finish().arrayBuffer()));
-const invalid={...release,files:release.files.map(f=>f.name==='runtime'?{...f,sha256:'0'.repeat(64)}:f)};
+const invalid={...release,files:release.files.map(f=>f.name==='elf'?{...f,sha256:'0'.repeat(64)}:f)};
 await assert.rejects(loadPayload(invalid,fetcher),/Damaged release component/);
+await assert.rejects(loadPayload({...release,runtime:{...release.runtime,sha256:'0'.repeat(64)}},fetcher),/Browser-built NRO does not match/);
 const mutated=new Map(index);mutated.set('gfx/banquet/objects.xmf',{path:'GFX/BANQUET/OBJECTS.xmf',file:new Blob([new Uint8Array(100)])});
 await assert.rejects(prepareInstallation(mutated,{mode:'full',manifest,profile,variants,...payload,codec}));
 const report={passed:true,inventoryFiles:manifest.files.length,requiredGameFiles:manifest.files.filter(f=>!/(^|\/)vssver\.scc$/i.test(f.path)).length,assetsByteIdenticalToActualEXE:matched,intendedAssetChanges:differences,
- xbeSha256:await sha256(prepared),fontSha256:await sha256(font),runtimeSha256:release.files.find(f=>f.name==='runtime').sha256,
+ xbeSha256:await sha256(prepared),fontSha256:await sha256(font),runtimeSha256:release.runtime.sha256,browserRuntimeBuild:payload.build,
  retainedUpdateRecords:retained.size,discUpdateAssetsMatchFresh:true,discUpdateExcludesUserFiles:true,discUpdateOverlayPreservesRecords:retained.size,backupExecutableRootSelection:true,oneUnifiedNro:true,actualLegacyRuntimeExecutableAndFontBackedUp:true,
  headerMetadataVariantAccepted:true,modifiedLoadedCodeRejected:true,truncatedExecutableRejected:true,corruptAssetRejected:true,damagedPayloadRejected:true,
  outputZip:output,physicalConsoleTested:false};

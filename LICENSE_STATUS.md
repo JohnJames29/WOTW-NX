@@ -19,7 +19,7 @@ The supplied Switch runtime source also had no project-wide license file.
 This packaging does not invent one or claim every file is MIT licensed.
 Existing authors' rights and file-level notices remain in effect.
 
-The v1.0.0 web installer includes the port runtime, existing public prompt DDS
+The v1.0.0 web installer includes the compiled port ELF, application metadata/cover, existing public prompt DDS
 files, configuration and conversion/validation code. It does not include original
 game executables, font containers, disc images, soundtracks or save data. Legacy
 Windows setup source remains a development reference, not the official installer.

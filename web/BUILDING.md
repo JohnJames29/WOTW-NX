@@ -2,14 +2,14 @@
 
 This directory is a static, local-processing installer. No upload endpoint, account,
 external font, analytics, game-art host or remote game-file service is used.
-The native NRO and five existing public prompt DDS files are pinned in release.json.
+The stripped compiled ELF, NACP, cover and five prompt DDS files are pinned in release.json. The browser generates wotw_nx.nro in a background worker; it never downloads a prebuilt NRO. It does not compile C/C++ source.
 Selected Xbox files remain in browser File/Blob objects; the ZIP writer processes
 CRC in bounded chunks and downloads a Blob. No original game bytes are in this site.
 
 From the source root, after rebuilding the NRO:
 
 ```sh
-python tools/update_web_release.py --nro build/wotw_nx.nro
+python tools/update_web_release.py --nro build/wotw_nx.nro --elf build/wotw_nx.elf
 python web/serve.py
 ```
 
@@ -38,7 +38,7 @@ it is never supplied by this server.
 
 ## Validation and limits
 
-`node --test web/tests/core.test.js` runs format/path/ZIP unit tests. The retained
+`node --test web/tests/core.test.js web/tests/nro-builder.test.js` runs format/path/ZIP unit tests. The retained
 developer integration tests require owned game fixtures, a native comparator and
 Playwright/Chrome at their documented development paths. They are not standalone
 full-game emulators. See docs/V100_VALIDATION.md for the tests actually executed.

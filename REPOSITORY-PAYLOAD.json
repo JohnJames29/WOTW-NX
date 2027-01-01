@@ -1,8 +1,13 @@
 {
   "version": "1.0.0",
-  "source_tree_sha256": "8ba3ebca03555756605b499393bf5c8b0c2cc100f5e9093560a179327f9bf936",
-  "additional_prebuilt_web_payload": "web/payload/wotw_nx.nro",
-  "runtime_sha256": "6d5d6185fdd3465648c01f80c08d7f89ccca967af97d57814e7bad861657ac79",
-  "maintainer_approved_publication": true,
+  "installer_revision": 2,
+  "source_tree_sha256": "6db7f74d83ea9d4f90b99cad5899791e5ae15a69349c8b2c2400aea2b8f46bce",
+  "compiled_browser_build_input": "web/payload/wotw_nx.elf",
+  "browser_build_output": {
+    "buildMethod": "elf-to-nro",
+    "bytes": 50342821,
+    "sha256": "6d5d6185fdd3465648c01f80c08d7f89ccca967af97d57814e7bad861657ac79"
+  },
+  "full_cpp_source_compilation": false,
   "installer_url": "https://johnjames29.github.io/WOTW-NX/"
 }

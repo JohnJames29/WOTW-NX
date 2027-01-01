@@ -1,0 +1,43 @@
+{
+  "passed": true,
+  "runtime_sha256": "6d5d6185fdd3465648c01f80c08d7f89ccca967af97d57814e7bad861657ac79",
+  "unchanged_production_source_files": 164,
+  "native_elf2nro_reference_identical": true,
+  "prebuilt_nro_downloaded": false,
+  "build_method": "compiled-ELF-to-NRO in browser worker",
+  "full_cpp_source_compilation": false,
+  "browser_outputs": {
+    "chrome-fresh": {
+      "zip_crc_ok": true,
+      "built_nro_byte_identical": true,
+      "assets_match_native_installer": 453
+    },
+    "firefox-fresh": {
+      "zip_crc_ok": true,
+      "built_nro_byte_identical": true,
+      "assets_match_native_installer": 453
+    },
+    "webkit-fresh": {
+      "zip_crc_ok": true,
+      "built_nro_byte_identical": true,
+      "assets_match_native_installer": 453
+    },
+    "folder-update": {
+      "zip_crc_ok": true,
+      "built_nro_byte_identical": true,
+      "assets_match_native_installer": 453
+    },
+    "iso-update": {
+      "zip_crc_ok": true,
+      "built_nro_byte_identical": true,
+      "assets_match_native_installer": 453
+    },
+    "xiso-update": {
+      "zip_crc_ok": true,
+      "built_nro_byte_identical": true,
+      "assets_match_native_installer": 453
+    }
+  },
+  "readme_only_controls_and_installation_changed": true,
+  "physical_switch_accessed": false
+}

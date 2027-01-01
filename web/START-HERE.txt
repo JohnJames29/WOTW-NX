@@ -10,6 +10,10 @@ The browser opens a local-only page. Do not open index.html directly as a file.
 A standard static HTTP server also works. Python is only one way to serve this
 offline copy; it is not required by the hosted installer.
 
+Your browser generates wotw_nx.nro locally from a verified compiled ELF,
+cover and application metadata. It does not compile the full C/C++ source,
+and it never downloads a prebuilt NRO.
+
 Fresh install: select your compatible extracted Xbox folder or ISO/XISO.
 Update: select the existing WOTW-NX folder to preserve/migrate its user files,
 or an original extracted Xbox folder or ISO/XISO for an in-place update.

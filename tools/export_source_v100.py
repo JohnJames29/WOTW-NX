@@ -7,7 +7,7 @@ EXCLUDED={'source/engine/native/generated_regions.inc','source/engine/native/man
 def selected(path):
     rel=path.relative_to(ROOT).as_posix();parts=path.relative_to(ROOT).parts
     if rel in EXCLUDED or any(p in {'.git','__pycache__','node_modules','build','.build-temp','game','baseline','recovery','_PROFILES','_SAVES','.wotw-originals'} for p in parts):return False
-    if path.suffix.lower() in {'.xbe','.iso','.xiso','.xmf','.xad','.xbd','.xbh','.xbk','.xmb','.xmh','.wav','.mp3','.ogg','.flac','.exe','.dll','.o','.elf','.nro','.nacp','.map','.zip','.pyc'}:return False
+    if path.suffix.lower() in {'.xbe','.iso','.xiso','.xmf','.xad','.xbd','.xbh','.xbk','.xmb','.xmh','.wav','.mp3','.ogg','.flac','.exe','.dll','.o','.elf','.nro','.nacp','.map','.zip','.pyc'} and rel!='web/payload/control.nacp':return False
     if parts[0]=='assets':
         return (parts[1] in {'switch_controls','unified_controls','startup'} or rel=='assets/public_icon.jpg' or path.suffix=='.json')
     if parts[0] in {'source','tools','tests','harness','licenses','docs','web','validation','.github'}:

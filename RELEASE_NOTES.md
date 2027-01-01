@@ -21,6 +21,10 @@ existing native deko3d/JIT engine, four-player gameplay, adaptive difficulties,
   when merged over `switch/wotw_nx`; folder updates retain migration/backups.
   Processing is local, with
   structural validation, accurate per-stage progress and diagnostic export.
+- Installer revision 2 builds the final NRO locally from a compiled ELF, cover
+  and application metadata in a background browser worker. No prebuilt NRO is
+  downloaded; the result must match the approved runtime byte-for-byte. This is
+  ELF-to-NRO generation, not full C/C++ source compilation.
 - Permanent path `switch/wotw_nx/wotw_nx.nro`. Updates retain user data/settings
   and back up replaced launcher/executable/font files. No EXE is required.
 - Achievements now uses the exact Profiles/Settings footer renderer, including

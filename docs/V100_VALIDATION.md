@@ -70,6 +70,15 @@ data, unlocks and earning logic are unchanged; only its footer call changed.
 
 ## Preservation and remaining limits
 
+Installer revision 2 generates the final NRO from compiled ELF code locally in
+Chrome, Firefox and WebKit. It never downloads a prebuilt NRO. All six tested
+fresh/folder-update/ISO-update/XISO-update ZIPs contain a runtime byte-identical
+to the approved NRO and 453 assets matching the native installer. Build-worker
+failure handling, corrupted inputs and output digest rejection were tested.
+The README was restored from the original public revision, changing only its
+controls bullet and installation/updating sections. New evidence is recorded
+under `validation/v100/browser-nro-build/` and docs/BROWSER_NRO_BUILD.md.
+
 The 8-second frame pack, engine/JIT, native renderer, audio, AI, controller pairing,
 assignment/orientation/shoulders, profile storage and achievement earning logic are
 preserved. The earlier original-position gameplay and A/B menu corrections,

@@ -13,8 +13,8 @@ const server=createServer(async(req,res)=>{
 });
 await new Promise(ok=>server.listen(0,'127.0.0.1',ok));let browser;
 try{
- browser=await playwright[engine].launch({headless:true,...(engine==='chromium'?{channel:'chrome'}:{})});const page=await browser.newPage();const errors=[],unexpectedRequests=[];page.on('pageerror',e=>errors.push(e.message));
- page.on('request',r=>{const origin=`http://127.0.0.1:${server.address().port}/`;if(r.method()!=='GET'||![origin,'blob:'+origin].some(p=>r.url().startsWith(p)))unexpectedRequests.push(r.method()+' '+r.url());});
+ browser=await playwright[engine].launch({headless:true,...(engine==='chromium'?{channel:'chrome'}:{})});const page=await browser.newPage();const errors=[],unexpectedRequests=[],workers=[];page.on('pageerror',e=>errors.push(e.message));page.on('worker',w=>workers.push(w.url()));
+ page.on('request',r=>{const origin=`http://127.0.0.1:${server.address().port}/`;if(r.method()!=='GET'||![origin,'blob:'+origin].some(p=>r.url().startsWith(p))||/\.nro(?:[?#]|$)/.test(r.url()))unexpectedRequests.push(r.method()+' '+r.url());});
  for(const width of [1920,1280,1024,768,390,320]){
   await page.setViewportSize({width,height:900});await page.goto(`http://127.0.0.1:${server.address().port}`);await page.getByText('Select your Xbox game files.').waitFor();
   assert(await page.locator('#build').isDisabled());
@@ -28,6 +28,8 @@ try{
  await page.getByRole('radio',{name:'Fresh install Prepare the complete game'}).check();
  await page.locator('#drop').focus();await page.keyboard.press('Tab');assert.equal(await page.evaluate(()=>document.activeElement.id),'choose-folder');
  console.log('PASS installation selection and keyboard navigation');
+ const badBuild=await page.evaluate(async()=>{const {buildRuntime}=await import('./nro-build-client.js');try{await buildRuntime({elf:new Uint8Array(10),nacp:new Uint8Array(0),icon:new Uint8Array(0)},{version:'1.0.0',publisher:'JohnJames29'});return 'unexpected success';}catch(e){return e.message;}});
+ assert.match(badBuild,/Incomplete.*ELF/);console.log('PASS real build worker rejects invalid ELF and returns control without a prebuilt fallback');
  await page.setViewportSize({width:1280,height:900});
  await page.locator('#folder').setInputFiles(path.join(fixtureRoot,'TomJerryWOTW/Tom and Jerry War of the Whiskers'));
  await page.locator('.local-art img').waitFor({timeout:30000});
@@ -47,6 +49,7 @@ try{
  assert.equal(await page.locator('#progress').getAttribute('value'),'100');
  assert.equal(await download.failure(),null);
  console.log('PASS actual browser file selection, validation, WASM preparation, integrity-checked runtime and downloadable ZIP');
+ assert(workers.some(url=>url.endsWith('/nro-worker.js')));console.log('PASS local ELF-to-NRO worker build with verified output; no prebuilt NRO downloaded');
  if(engine==='chromium'){
   await page.getByRole('radio',{name:'Update Keep your existing game data'}).check();assert(await page.locator('#choose-image').isEnabled());
   assert(await page.locator('#update-help').isVisible());

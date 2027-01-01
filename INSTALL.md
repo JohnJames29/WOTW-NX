@@ -10,7 +10,7 @@ Open the [official web installer](https://johnjames29.github.io/WOTW-NX/) on Win
 
 1. Choose **Fresh install**.
 2. Choose the Xbox game folder containing the executable and GFX, AUDMUSIC and AUDSoundFX, or choose an uncompressed compatible **ISO/XISO**. Disc images are identified by XDVDFS content, not their extension. They are extracted/prepared locally; the Switch does not mount disc images.
-3. Review validation messages, then choose **Create SD-card ZIP**. The progress bar reports actual work in the displayed stage. An error stops package creation without changing your originals.
+3. Review validation messages, then choose **Create SD-card ZIP**. Your browser builds the NRO from the verified compiled ELF, cover and application metadata, then prepares your Xbox files. It does not download a prebuilt NRO or compile the game’s C/C++ source. The progress bar reports actual work in the displayed stage. An error stops package creation without changing your originals.
 4. Extract the downloaded ZIP. Copy its `switch` directory to the SD-card root.
 5. Launch through full-memory Homebrew Menu/title override. Version metadata displays **1.0.0**.
 

@@ -14,7 +14,7 @@ Use the corresponding SDK paths on macOS/Linux. Output: `build/wotw_nx.nro`, `.e
 
 ## Installer and startup authoring
 
-The static `web/` directory is the official installer implementation. After a source rebuild, use `python tools/update_web_release.py --nro build/wotw_nx.nro` to pin the new payload and its hashes. This does not publish anything. Run `python web/serve.py` for local browser review. Keep publishing/tagging/deployment manual and subject to maintainer approval.
+The static `web/` directory is the official installer implementation. After a source rebuild, use `python tools/update_web_release.py --nro build/wotw_nx.nro --elf build/wotw_nx.elf` to strip/pin the compiled ELF, cover and NACP inputs and the expected browser-built NRO hash. The helper first checks that native elf2nro recreates the reference NRO byte-for-byte. Pass --devkitpro for a non-default SDK path. This does not publish anything. Run `python web/serve.py` for local browser review. Keep publishing/tagging/deployment manual and subject to maintainer approval.
 
 The prebuilt WebAssembly codec is included with its C++ bridge and production converter sources. Regeneration uses Emscripten 7.0.5; see web/BUILDING.md. Game bytes are never embedded in the codec.
 

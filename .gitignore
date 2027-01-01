@@ -17,10 +17,11 @@ source/engine/native/manifest.json
 build/
 dist/
 *.nro
-# Only the verified public runtime payload belongs in the static web installer.
-!web/payload/wotw_nx.nro
 *.nacp
 *.elf
+# The browser builds the NRO from these verified compiled inputs.
+!web/payload/wotw_nx.elf
+!web/payload/control.nacp
 *.exe
 *.o
 *.d

@@ -2,13 +2,31 @@
   "version": "1.0.0",
   "publisher": "JohnJames29",
   "channel": "release",
+  "installerRevision": 2,
   "ready": true,
+  "runtime": {
+    "buildMethod": "elf-to-nro",
+    "bytes": 50342821,
+    "sha256": "6d5d6185fdd3465648c01f80c08d7f89ccca967af97d57814e7bad861657ac79"
+  },
   "files": [
     {
-      "name": "runtime",
-      "path": "payload/wotw_nx.nro",
-      "bytes": 50342821,
-      "sha256": "6d5d6185fdd3465648c01f80c08d7f89ccca967af97d57814e7bad861657ac79"
+      "name": "elf",
+      "path": "payload/wotw_nx.elf",
+      "bytes": 51784840,
+      "sha256": "0f0befd2bb2f4790aa3deaa524665a6cbc2b1db4258f3c2b231258df34747c62"
+    },
+    {
+      "name": "nacp",
+      "path": "payload/control.nacp",
+      "bytes": 16384,
+      "sha256": "069ae5b1492697ba3a1075e8c9b86d2bdec212539e00a2721e9c7641c52bc654"
+    },
+    {
+      "name": "icon",
+      "path": "payload/icon.jpg",
+      "bytes": 68461,
+      "sha256": "aeaaff50246100b4245efd79b2794f2e9d046b26d1dcafabadc5330039367f7a"
     },
     {
       "name": "config",

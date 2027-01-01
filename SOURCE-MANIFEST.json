@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "tree_sha256": "8ba3ebca03555756605b499393bf5c8b0c2cc100f5e9093560a179327f9bf936",
+  "tree_sha256": "6db7f74d83ea9d4f90b99cad5899791e5ae15a69349c8b2c2400aea2b8f46bce",
   "files": [
     {
       "path": ".github/workflows/pages.yml",
@@ -9,8 +9,8 @@
     },
     {
       "path": ".gitignore",
-      "bytes": 586,
-      "sha256": "2952fa87cb9764568c4d3249d147a6bced221501ec371741ad0275e15929fdec"
+      "bytes": 599,
+      "sha256": "be91be83bd26e9807943aa57376a91c31a073efa41aebcc5a109aacfeb059c71"
     },
     {
       "path": "assets/game_manifest.json",
@@ -184,8 +184,8 @@
     },
     {
       "path": "BUILDING.md",
-      "bytes": 4009,
-      "sha256": "5693798e1799d849660ae0a09d1355ee529e1336ae855823493dbb0d2454d30e"
+      "bytes": 4259,
+      "sha256": "502ecaaf935ba50802a7d5b974795f8bb0fee5d638c0cc7cf199e52d79807929"
     },
     {
       "path": "CONFIGURATION.md",
@@ -221,6 +221,11 @@
       "path": "docs/AUDIOINPUT081_REPORT.md",
       "bytes": 7710,
       "sha256": "17907f2ab26253f55eb231ebf997d94c1b49993c8cc743feec4cb45d62345e13"
+    },
+    {
+      "path": "docs/BROWSER_NRO_BUILD.md",
+      "bytes": 2033,
+      "sha256": "74be40911c30a449ad4e8af319a63b7e641f1b37cd78da2fc5f584c44ccfaa59"
     },
     {
       "path": "docs/BUILDING_R26_HISTORY.md",
@@ -489,8 +494,8 @@
     },
     {
       "path": "docs/V100_VALIDATION.md",
-      "bytes": 5375,
-      "sha256": "e05be117232e8e504419ab265ced1c05fbd9f2d2e43e27f77f39359907e05f3f"
+      "bytes": 6006,
+      "sha256": "e99674ac4176a4db644b84b23beb3ebc173674d7e6b812da17092f15a0d7be69"
     },
     {
       "path": "harness/analysis/attribute.py",
@@ -1354,13 +1359,13 @@
     },
     {
       "path": "INSTALL.md",
-      "bytes": 5572,
-      "sha256": "2918512f9cf3ba7135e5b06bea157fcd6a3aaa263a9462bb2483d29abab10cef"
+      "bytes": 5769,
+      "sha256": "9c21fc9f32710b87b937d0d8e78a478bd45bd3948a068d2f881a988b004f0eb4"
     },
     {
       "path": "LICENSE_STATUS.md",
-      "bytes": 2164,
-      "sha256": "a35b6bdc9407a288f707f19409c6e103a9111a39804ef4f6cbf1387b0cc3e712"
+      "bytes": 2197,
+      "sha256": "bd03cf011d08fd11a178c54a9399936913772b7720c9e198453be92f08cc1da0"
     },
     {
       "path": "licenses/Barnyard-web-MIT.txt",
@@ -1403,6 +1408,11 @@
       "sha256": "1a9bde4daac8f2fd9593128ef605238471209e79c9fc2cabc22557d3da29fa65"
     },
     {
+      "path": "licenses/switch-tools-ISC.txt",
+      "bytes": 837,
+      "sha256": "b3cae607ea2d77a06bb5a7824457ab8f0e46fe25fb3324f52d98787d7d3d4e8a"
+    },
+    {
       "path": "Makefile",
       "bytes": 2875,
       "sha256": "d490cf9c8fc42285338aba45b58b810fd5a6bdf23a9b28bf658c460d039f744f"
@@ -1429,13 +1439,13 @@
     },
     {
       "path": "README.md",
-      "bytes": 5317,
-      "sha256": "6e2b26d8cda8559bb4126f99835372b62b11084ee31f02929307fd2a84440372"
+      "bytes": 5646,
+      "sha256": "b91b96715df1de04fd49d5e39e8057e92276edb58941f31aa32f40206d3cc1cb"
     },
     {
       "path": "RELEASE_NOTES.md",
-      "bytes": 2307,
-      "sha256": "0e1ba410eb9dd5ee484f0fb535587770fb9229e24d90b30458f2aa4289796ae8"
+      "bytes": 2608,
+      "sha256": "82084a73a2954986dad16d02abd50d0ba3f9d1d2fa5a709740393ea1a4a6fc5b"
     },
     {
       "path": "requirements-dev.txt",
@@ -3204,8 +3214,8 @@
     },
     {
       "path": "tools/export_source_v100.py",
-      "bytes": 2545,
-      "sha256": "718e68cb5c57670733d228ff8abfa330ac59b4b1c9bc7993b4bb2c5a2cdc8162"
+      "bytes": 2581,
+      "sha256": "80d4e7c80d3cf43ebe093d2fa684c503cbd967b8531a7c256cc5fb606b7ce1ad"
     },
     {
       "path": "tools/export_startup.mjs",
@@ -3379,8 +3389,8 @@
     },
     {
       "path": "tools/update_web_release.py",
-      "bytes": 1893,
-      "sha256": "ea60a28038edfcc98a6a7178496647bdea436c172f37d185c27cf6ef7555bd63"
+      "bytes": 3213,
+      "sha256": "403c33b3340b89b5006e5163eddee6052b1bc0ac9849f352271c4a436f5dac00"
     },
     {
       "path": "tools/validate_audioinput081.py",
@@ -3703,6 +3713,41 @@
       "sha256": "ed723f0d48f3da81e195abb5ba507d74864827953fc3fb8728cab10e923e5919"
     },
     {
+      "path": "validation/v100/browser-nro-build/browser-chromium.log",
+      "bytes": 1303,
+      "sha256": "91b06cdf83c8fa523b7e011c26abbf101a6d963dfff8ae8481b4fcf2741d4670"
+    },
+    {
+      "path": "validation/v100/browser-nro-build/browser-firefox.log",
+      "bytes": 944,
+      "sha256": "8c246382e822f62412d7fde35e3e2ce940276785bff060a55db008bfbe0deaf6"
+    },
+    {
+      "path": "validation/v100/browser-nro-build/browser-webkit.log",
+      "bytes": 943,
+      "sha256": "51e4987bc1ecd327a5530c8cb265f8eb00cfc1f5aa59092ac65ac5aaa57978b1"
+    },
+    {
+      "path": "validation/v100/browser-nro-build/integration.log",
+      "bytes": 352,
+      "sha256": "6cc31ebca9a917d9756a65b1a6ec0f561d12058651f815cd196b243d57991040"
+    },
+    {
+      "path": "validation/v100/browser-nro-build/readme-verification.json",
+      "bytes": 244,
+      "sha256": "2d8887053475eabfa8c15512535de60892ff8a23daee875da27104a3b1a3fa39"
+    },
+    {
+      "path": "validation/v100/browser-nro-build/unit.log",
+      "bytes": 1039,
+      "sha256": "ccf6815810802c8bca1a857656e39c33407051a7813d4f5098c27d1fdfe4dad4"
+    },
+    {
+      "path": "validation/v100/browser-nro-build/verification.json",
+      "bytes": 1325,
+      "sha256": "21b75f83d2b78840d15eeeb511bab5efd77c3d7c8d155213eae73dd697ad8478"
+    },
+    {
       "path": "validation/v100/browser-webkit.log",
       "bytes": 766,
       "sha256": "ddc5fc6e7eaa6c438a729d0d56884e9af5e6992d18c7598b1f344dcd2e834cdd"
@@ -3854,8 +3899,8 @@
     },
     {
       "path": "web/app.js",
-      "bytes": 8199,
-      "sha256": "04df655449f1f9f84a94878581bd7321f6bf50c91eb770259ea4dbd5d3f7fc72"
+      "bytes": 8318,
+      "sha256": "a1f2c21c2ca3eb08e86987fe9172035718cbb60ddd104853b8d5a74a8b94050d"
     },
     {
       "path": "web/arena-variants.json",
@@ -3864,8 +3909,8 @@
     },
     {
       "path": "web/BUILDING.md",
-      "bytes": 4159,
-      "sha256": "f0710ab07b65120bef6679c2fbcc3033a373f1bec06144033f6114bb2c1ff16e"
+      "bytes": 4423,
+      "sha256": "fecf0f53760c164dedacc81bb5d1f3fa6e6ac150157b84738631b04c68cb6e9f"
     },
     {
       "path": "web/codec.js",
@@ -3889,8 +3934,8 @@
     },
     {
       "path": "web/index.html",
-      "bytes": 5355,
-      "sha256": "a4c0ef827ee143cabdf3467c0c69e45556459b0d0f68de98af3fd29800d7e15e"
+      "bytes": 5401,
+      "sha256": "424760a89c2a8a8a17bb6f21191f583b9ccdede31bc95dbbce9791aa152c953c"
     },
     {
       "path": "web/licenses/Barnyard-web-MIT.txt",
@@ -3903,9 +3948,29 @@
       "sha256": "ef8170b1a232837216060152526ae8da7ee1bb460b28731eb4718b43fe1c09c3"
     },
     {
+      "path": "web/licenses/switch-tools-ISC.txt",
+      "bytes": 837,
+      "sha256": "b3cae607ea2d77a06bb5a7824457ab8f0e46fe25fb3324f52d98787d7d3d4e8a"
+    },
+    {
       "path": "web/NOTICES.txt",
-      "bytes": 1089,
-      "sha256": "d0dc8f4ec2f8ddb00d3d08170d2b8e4a46fc9d71eb236c652a1343f6d7dfa2c0"
+      "bytes": 1290,
+      "sha256": "9af6397b912979d54611a7dfa6421f889c1f0ebb28c326b1e38b6fc6ef0fcbf0"
+    },
+    {
+      "path": "web/nro-build-client.js",
+      "bytes": 1497,
+      "sha256": "b9edb9c1538e2f5f7105e1dca99cea1933f6f1b61799f9142f506fd48bd11870"
+    },
+    {
+      "path": "web/nro-builder.js",
+      "bytes": 4587,
+      "sha256": "72a471ac9f3d573c927ae579094eee0fbc7f037909a369177060801faf90788c"
+    },
+    {
+      "path": "web/nro-worker.js",
+      "bytes": 463,
+      "sha256": "cfa3638a738ddab8642819231d54639582ce7b5a96db77080c0cc7c36d57f67c"
     },
     {
       "path": "web/package.json",
@@ -3923,9 +3988,19 @@
       "sha256": "c490983d0488f76794b11d9f890027c183259bbf1084af39d40ffb580d41a3fe"
     },
     {
+      "path": "web/payload/control.nacp",
+      "bytes": 16384,
+      "sha256": "069ae5b1492697ba3a1075e8c9b86d2bdec212539e00a2721e9c7641c52bc654"
+    },
+    {
       "path": "web/payload/DPAD.dds",
       "bytes": 1472,
       "sha256": "c380a3275c0f8ad2b5ce3781d6ba017a92f8f7d28aa04716a5e9d9d6089cb6a4"
+    },
+    {
+      "path": "web/payload/icon.jpg",
+      "bytes": 68461,
+      "sha256": "aeaaff50246100b4245efd79b2794f2e9d046b26d1dcafabadc5330039367f7a"
     },
     {
       "path": "web/payload/wotw.ini",
@@ -3944,8 +4019,8 @@
     },
     {
       "path": "web/payload.js",
-      "bytes": 1803,
-      "sha256": "0f556a4c70a6e2a28dbf795fa8253ac6de6449d588c10d5991d97059ddaab8d4"
+      "bytes": 2672,
+      "sha256": "58072c74c4f12a0199721a750b41ca6a74d0ee48782e306aa052bafeffe63f45"
     },
     {
       "path": "web/prepare.js",
@@ -3954,8 +4029,8 @@
     },
     {
       "path": "web/release.json",
-      "bytes": 1362,
-      "sha256": "0e581944f5c8eb94515ab081f0e4872d9b87bcd636e9e6ab48aa27ea150525ac"
+      "bytes": 1911,
+      "sha256": "1c4db60341a5aa69d8a96b9415432eecb85ff7171ad99c4a1ecbb5ae92ed508b"
     },
     {
       "path": "web/serve.py",
@@ -3964,8 +4039,8 @@
     },
     {
       "path": "web/START-HERE.txt",
-      "bytes": 1405,
-      "sha256": "0e81cdb191fd140787b01e99616d948efe04ad2b5d3f0721918b9ce6a5bada2f"
+      "bytes": 1597,
+      "sha256": "082a496486488cbb424defba9f7ccfc51531407ea82e2425d0d360700f20a6f3"
     },
     {
       "path": "web/style.css",
@@ -3974,8 +4049,8 @@
     },
     {
       "path": "web/tests/browser.mjs",
-      "bytes": 8089,
-      "sha256": "9901132128c2577b5de346092b96bef326ce9b3a01763b6781328adeab9f02f6"
+      "bytes": 8786,
+      "sha256": "1bd1614698e8b233145a76f2cfb66c0e5a0c27ec4ec1c031932cd4b4a8e75923"
     },
     {
       "path": "web/tests/codec.mjs",
@@ -3989,8 +4064,13 @@
     },
     {
       "path": "web/tests/integration.mjs",
-      "bytes": 9325,
-      "sha256": "64bd7c565563daaaaedf194d48bb535844bd24b3d2b7d3842caf7a7fbe8e9b7a"
+      "bytes": 9548,
+      "sha256": "f4d02d509fd4b1fb981ef8bfa38d2396e9c965b5b1d773315ab0cf33bd180598"
+    },
+    {
+      "path": "web/tests/nro-builder.test.js",
+      "bytes": 3791,
+      "sha256": "834288ca683fd12ef3ccd38d721471e968346d1d7fc5193aa339b373237053fb"
     },
     {
       "path": "web/tests/real-disc.mjs",

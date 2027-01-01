@@ -1,0 +1,8 @@
+PASS webkit 1920/1280/1024/768/390/320 layouts, no overflow, no script errors, empty selection gated
+PASS installation selection and keyboard navigation
+PASS real build worker rejects invalid ELF and returns control without a prebuilt fallback
+Actual source scan: Container checks complete. ["Verified equivalent resource: GFX/CAST/TYKE/TEXSWAPS/TY_DE_AC.xmf → GFX/CAST/TYKE/TEXSWAPS/TY_DE_CH.xmf","Verified equivalent resource: GFX/FE/redwar.XAD → GFX/FE/wartitle.XAD","Executable compatibility and arena conversion are verified during package preparation."]
+PASS actual game loading art rendered from a selected local folder through production decoder; no hosted game art
+PASS actual browser file selection, validation, WASM preparation, integrity-checked runtime and downloadable ZIP
+PASS local ELF-to-NRO worker build with verified output; no prebuilt NRO downloaded
+PASS local-art mobile layout, no remote requests or uploads

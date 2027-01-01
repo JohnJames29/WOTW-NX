@@ -1,0 +1,3 @@
+PASS full installation: 453/453 assets byte-identical to actual EXE; original WOTW-NX prompt artwork preserved
+PASS update: 6 save/profile/settings/backup records unchanged; one NRO; corruption and payload faults rejected
+PASS disc/original-folder update: all game files match fresh preparation; user files omitted; overlay preserves 6 user records

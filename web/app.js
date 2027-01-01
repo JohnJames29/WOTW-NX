@@ -65,7 +65,8 @@ document.querySelectorAll('input[name=mode]').forEach(r=>r.onchange=()=>{
 $('build').onclick=async()=>{
  if(busy||!selected||!report?.containerChecksPassed)return;lock(true);
  try{
-  const payload=await loadPayload(release,fetch,(n,total)=>state('Checking installer components…','Download and integrity verification',n,total));
+  const payload=await loadPayload(release,fetch,(n,total)=>state('Downloading and checking build components…','Download and integrity verification',n,total),
+   (n,total,message)=>state('Building wotw_nx.nro locally…',message,n,total));
   const [profile,variants]=await Promise.all(['compatibility.json','arena-variants.json'].map(async f=>{const r=await fetch(f);if(!r.ok)throw Error('Missing '+f);return r.json();}));
   const {assetCodec}=await import('./codec.js');const codec=await assetCodec();
   const entries=await prepareInstallation(selected,{mode:document.querySelector('input[name=mode]:checked').value,manifest,profile,variants,...payload,codec,
@@ -73,7 +74,7 @@ $('build').onclick=async()=>{
   const zip=new ZipBuilder();const total=[...entries.values()].reduce((n,b)=>n+b.size,0);let done=0;
   for(const [name,blob] of entries){const crc=await crc32Blob(blob,n=>{done+=n;state('Creating your SD-card package…',`ZIP: ${Math.round(done/1048576)} / ${Math.round(total/1048576)} MiB`,done,total);});zip.add(name,blob,crc);}
   save(zip.finish(),'WOTW-NX-v'+release.version+'-'+document.querySelector('input[name=mode]:checked').value+'.zip');
-  report={...report,packagePrepared:true,outputFiles:entries.size,version:release.version};
+  report={...report,packagePrepared:true,outputFiles:entries.size,version:release.version,runtimeBuild:payload.build};
   state('Package ready. Check your browser downloads.','Copy the ZIP contents to your SD-card root. Keep your backup until you verify the game.',1,1);
   problems([]);
  }catch(e){report={...report,packagePrepared:false,preparationError:e.message};state(e.message,'Preparation failed. No installation files were changed.',0,1);problems(['No package was created. Your selected original files are unchanged.']);}

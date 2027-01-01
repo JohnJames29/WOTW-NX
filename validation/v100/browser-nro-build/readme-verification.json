@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "restored_original_commit": "a244f12bb9e7d8b371c0a0ac94bae129bce5b5a7",
+  "only_changed_sections": [
+    "controls feature bullet",
+    "installation",
+    "updating"
+  ],
+  "all_other_content_preserved": true
+}

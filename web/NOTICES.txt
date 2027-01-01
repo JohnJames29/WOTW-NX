@@ -8,4 +8,4 @@ PES18-NX is a visual/UX reference only; STREET12-NX is a workflow reference. No 
 No original Xbox executable, font container, disc image, music or game assets are hosted here. No invented characters or generated character artwork are included.
 Optional loading artwork is decoded entirely from selected local game files into an in-memory Blob URL. It is not uploaded or supplied by this site.
 The runtime retains its existing Homebrew Menu title, author and cover; existing runtime/source licence notices remain in the included documentation.
-This candidate has not been published or approved for release.
+Browser ELF-to-NRO builder: layout adapted from switchbrew/switch-tools elf2nro (ISC), Copyright 2017 plutoo and libnx Authors. See licenses/switch-tools-ISC.txt. The browser builds the final NRO from compiled ARM64 ELF code; it does not compile the C/C++ sources.

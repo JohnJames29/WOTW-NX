@@ -1,0 +1,19 @@
+✔ reject extraction paths, preserve ordinary names (1.4935ms)
+✔ XBD embedded geometry plus declared animation sections; XAD versions; optional source-control metadata (2.4352ms)
+✔ find game root without an arbitrary selected-folder name (0.6024ms)
+✔ ISO/XISO by content; check file extents and cycles (12.2776ms)
+✔ validate XMF lengths, version and section signatures without a checksum whitelist (2.191ms)
+✔ Barnyard chunked CRC and ZIP round trip headers (0.6118ms)
+✔ missing-name aliases require exact content; ordinary resources are not hash-whitelisted (8.2633ms)
+✔ build real NRO/ASET layout, load segments, BSS, build ID and exact metadata (2.5991ms)
+✔ reject malformed/truncated/overlapping/oversized/wrong-architecture ELF fields (1.9945ms)
+✔ reject wrong NACP version/publisher/size and invalid cover (0.5112ms)
+✔ deterministic bounded header mutation exercise (43.9866ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 183.4925
