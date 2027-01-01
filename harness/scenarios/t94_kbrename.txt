@@ -1,0 +1,27 @@
+connect 1
+at 1100
+press PLUS
+wait 60
+name {NEW_}<<<<<<CAT
+press Y
+capture kb_r1
+wait 24
+capture kb_r2
+wait 60
+capture kb_r3
+name ZZZ!
+press Y
+capture kb_c1
+wait 60
+capture kb_c2
+press DOWN
+wait 20
+press DOWN
+wait 20
+press DOWN
+wait 20
+press DOWN
+wait 20
+press A
+wait 60
+quit

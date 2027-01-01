@@ -1,0 +1,50 @@
+{
+  "version": "1.0.0",
+  "publisher": "JohnJames29",
+  "channel": "release",
+  "ready": true,
+  "files": [
+    {
+      "name": "runtime",
+      "path": "payload/wotw_nx.nro",
+      "bytes": 50342821,
+      "sha256": "6d5d6185fdd3465648c01f80c08d7f89ccca967af97d57814e7bad861657ac79"
+    },
+    {
+      "name": "config",
+      "path": "payload/wotw.ini",
+      "bytes": 1380,
+      "sha256": "4a5ce6f95fabdbb79fec49880989fb4266d4c6168ae0fec7896ad60f60fe76c3"
+    },
+    {
+      "name": "A",
+      "path": "payload/A.dds",
+      "bytes": 1472,
+      "sha256": "7fd436f00c100db360fa1c88140f20e5203b38e998574a96ed8278b5f2e34bee"
+    },
+    {
+      "name": "B",
+      "path": "payload/B.dds",
+      "bytes": 1472,
+      "sha256": "c490983d0488f76794b11d9f890027c183259bbf1084af39d40ffb580d41a3fe"
+    },
+    {
+      "name": "X",
+      "path": "payload/X.dds",
+      "bytes": 1472,
+      "sha256": "8049be42bd06476579b51be48edffbb5175bfe0cfd7246735d535c0a1a991da5"
+    },
+    {
+      "name": "Y",
+      "path": "payload/Y.dds",
+      "bytes": 1472,
+      "sha256": "bc1b1c93f11ca8aeccb67620c6f4fd08432cc58164ae7766a3d782aa0b807227"
+    },
+    {
+      "name": "DPAD",
+      "path": "payload/DPAD.dds",
+      "bytes": 1472,
+      "sha256": "c380a3275c0f8ad2b5ce3781d6ba017a92f8f7d28aa04716a5e9d9d6089cb6a4"
+    }
+  ]
+}

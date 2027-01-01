@@ -1,0 +1,11 @@
+WOTW-NX v1.0.0 web installer notices
+
+Original WOTW web interface and local validation/preparation integration.
+ZIP writer: Barnyard-NX web/zip.js (MIT); see licenses/Barnyard-web-MIT.txt.
+Input mapper and exact prompt-fit validation: NX Controller Integration Guide (BSD-3-Clause); see licenses/NX-Controller-Integration-Guide.txt.
+Existing WOTW-NX prompt artwork is preserved byte-for-byte. No replacement glyph set is installed.
+PES18-NX is a visual/UX reference only; STREET12-NX is a workflow reference. No code or game assets from those games are included.
+No original Xbox executable, font container, disc image, music or game assets are hosted here. No invented characters or generated character artwork are included.
+Optional loading artwork is decoded entirely from selected local game files into an in-memory Blob URL. It is not uploaded or supplied by this site.
+The runtime retains its existing Homebrew Menu title, author and cover; existing runtime/source licence notices remain in the included documentation.
+This candidate has not been published or approved for release.

@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "executable_sha256": "fec489cae702115a277218473d13f2c29afc67eddbd342ae4780afd8c54259b2",
+  "runner": "Wine 10 + Xvfb (not Windows)",
+  "cli_invocations": 19,
+  "cases": [
+    {
+      "case": "CLI suite (fresh both layouts, re-runs, verify-only, legacy upgrades, wrong files, unicode paths, GUI defaults, locked font rollback)",
+      "passed": true
+    },
+    {
+      "case": "GUI build PlayStation layout from an extracted folder",
+      "passed": true
+    },
+    {
+      "case": "GUI build Switch layout from an extracted folder",
+      "passed": true
+    },
+    {
+      "case": "GUI upgrade of a v0.93 folder (profiles, saves, wotw.ini kept)",
+      "passed": true
+    },
+    {
+      "case": "GUI failure (no default.xbe): message, nothing written, diagnostics exported without paths",
+      "passed": true
+    }
+  ]
+}

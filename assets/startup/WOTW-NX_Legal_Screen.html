@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WOTW-NX — Channel-Flip CRT Boot Splash</title>
+  <style>
+    :root {
+      --bg: #08090c;
+      --panel: #111318;
+      --panel-2: #171a22;
+      --border: #252936;
+      --border-hi: #353b4d;
+      --text: #f1f5f9;
+      --muted: #8b95a6;
+      --amber: #facc15;
+      --red: #ef4444;
+      --osd: #4ade80;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 14px 16px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Header */
+    .hdr {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hdr-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--osd);
+      box-shadow: 0 0 8px rgba(74, 222, 128, 0.7);
+    }
+    .hdr h1 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: #fff;
+    }
+    .chip {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .chip-active {
+      color: var(--osd);
+      border-color: rgba(74, 222, 128, 0.35);
+      background: rgba(74, 222, 128, 0.08);
+      font-weight: 700;
+    }
+
+    /* Main 1280x720 Canvas Stage */
+    .stage-wrap {
+      background: #030406;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 6px;
+      box-shadow: 0 26px 68px rgba(0, 0, 0, 0.8);
+    }
+    .stage-ratio {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    #main-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Controls Deck */
+    .deck {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Timeline Scrubber (8.00s exact proportions) */
+    .timeline-box {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .scrub {
+      position: relative;
+      height: 24px;
+      cursor: pointer;
+      touch-action: none;
+      user-select: none;
+    }
+    .scrub-rail {
+      position: absolute;
+      left: 0; right: 0; top: 50%;
+      transform: translateY(-50%);
+      height: 8px;
+      border-radius: 999px;
+      background: #1b202d;
+      overflow: hidden;
+      display: flex;
+    }
+    /* 0.28 / 0.77 / 0.20 / 0.85 / 0.20 / 2.70 = 8.00s */
+    .seg-on   { width: 6.875%;  height: 100%; background: #475569; border-right: 1px solid #000; }
+    .seg-ch02 { width: 18.75%; height: 100%; background: #64748b; border-right: 1px solid #000; }
+    .seg-f1   { width: 4.375%;  height: 100%; background: #e2e8f0; border-right: 1px solid #000; }
+    .seg-ch03 { width: 20.0%; height: 100%; background: #38bdf8; border-right: 1px solid #000; }
+    .seg-f2   { width: 4.375%;  height: 100%; background: #e2e8f0; border-right: 1px solid #000; }
+    .seg-ch04 { width: 45.625%; height: 100%; background: #facc15; }
+
+    .scrub-fill {
+      position: absolute;
+      left: 0; top: 50%;
+      transform: translateY(-50%);
+      height: 8px;
+      border-radius: 999px 0 0 999px;
+      background: rgba(255, 255, 255, 0.35);
+      pointer-events: none;
+    }
+    .scrub-thumb {
+      position: absolute;
+      top: 50%;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px solid #08090c;
+      box-shadow: 0 0 0 1.5px var(--osd);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .scrub-labels {
+      display: grid;
+      grid-template-columns: 6.875% 18.75% 4.375% 20% 4.375% 45.625%;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+    .scrub-labels span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Controls Grid */
+    .controls-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr 1.55fr 0.95fr;
+      gap: 12px;
+      align-items: start;
+    }
+    @media (max-width: 1120px) {
+      .controls-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .controls-grid { grid-template-columns: 1fr; }
+    }
+
+    .grp {
+      background: #0b0d12;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .grp-title {
+      margin: 0;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    button {
+      font-family: var(--sans);
+      cursor: pointer;
+      transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+    }
+    .btn {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 11px;
+      border-radius: 7px;
+      border: 1px solid var(--border-hi);
+      background: var(--panel-2);
+      color: var(--text);
+    }
+    .btn:hover { background: #212633; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary {
+      background: #f8fafc;
+      color: #08090c;
+      border-color: #f8fafc;
+      font-weight: 700;
+    }
+    .btn-primary:hover { background: #fff; }
+    .btn-on {
+      background: rgba(74, 222, 128, 0.14);
+      border-color: rgba(74, 222, 128, 0.55);
+      color: #86efac;
+    }
+    .btn-amber {
+      background: rgba(250, 204, 21, 0.14);
+      border-color: rgba(250, 204, 21, 0.55);
+      color: #fde047;
+    }
+    .btn-rec {
+      background: rgba(239, 68, 68, 0.18);
+      border-color: rgba(239, 68, 68, 0.65);
+      color: #fca5a5;
+    }
+
+    /* Editable Inputs */
+    .inputs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .field.full { grid-column: 1 / -1; }
+    .field label {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .field input {
+      width: 100%;
+      background: #07080b;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 8px;
+      color: #fff;
+      font-family: var(--sans);
+      font-size: 12px;
+      outline: none;
+    }
+    .field input:focus { border-color: var(--amber); }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      padding: 9px 14px;
+      border-radius: 8px;
+      background: #171b24;
+      border: 1px solid var(--border-hi);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.72);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 140ms ease, transform 140ms ease;
+      z-index: 50;
+    }
+    #toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Top Status Header -->
+    <header class="hdr">
+      <div class="hdr-left">
+        <span class="dot"></span>
+        <h1>WOTW-NX — Channel-Flip CRT Boot Splash</h1>
+        <span id="hdr-phase" class="chip chip-active">POWER ON</span>
+        <span id="hdr-time" class="chip">0.00s / 8.00s</span>
+      </div>
+      <span class="chip">1280×720 · Matte 4:3 CRT Bezel (896×672 Tube)</span>
+    </header>
+
+    <!-- Native 1280x720 Two-Canvas CRT Stage -->
+    <div class="stage-wrap">
+      <div class="stage-ratio">
+        <canvas id="main-canvas" width="1280" height="720"></canvas>
+      </div>
+    </div>
+
+    <!-- Controls & Exports -->
+    <section class="deck">
+      <!-- Timeline Scrubber (8.00s exact proportions) -->
+      <div class="timeline-box">
+        <div id="scrubber" class="scrub" title="Drag to scrub the 8.00s sequence">
+          <div class="scrub-rail">
+            <div class="seg-on"></div>
+            <div class="seg-ch02"></div>
+            <div class="seg-f1"></div>
+            <div class="seg-ch03"></div>
+            <div class="seg-f2"></div>
+            <div class="seg-ch04"></div>
+          </div>
+          <div id="scrub-fill" class="scrub-fill" style="width:0%"></div>
+          <div id="scrub-thumb" class="scrub-thumb" style="left:0%"></div>
+        </div>
+        <div class="scrub-labels">
+          <span>ON</span>
+          <span>CH 02 · 0.55–2.05s</span>
+          <span></span>
+          <span>CH 03 · 2.40–4.00s</span>
+          <span></span>
+          <span>CH 04 · LEGAL NOTICE · 4.35s – 8.00s</span>
+        </div>
+      </div>
+
+      <!-- 4 Control Groups -->
+      <div class="controls-grid">
+        <!-- Playback -->
+        <div class="grp">
+          <h3 class="grp-title">Playback</h3>
+          <div class="btn-row">
+            <button id="btn-play" class="btn btn-primary" type="button">Pause</button>
+            <button id="btn-replay" class="btn" type="button">Replay</button>
+            <button id="btn-loop" class="btn btn-on" type="button">Loop: On</button>
+          </div>
+          <div class="btn-row">
+            <button class="btn" type="button" data-jump="0.28">ON</button>
+            <button class="btn" type="button" data-jump="1.30">CH 02</button>
+            <button class="btn" type="button" data-jump="3.20">CH 03</button>
+            <button class="btn" type="button" data-jump="6.10">CH 04</button>
+          </div>
+        </div>
+
+        <!-- Audio & CRT -->
+        <div class="grp">
+          <h3 class="grp-title">TV Sound &amp; Signal</h3>
+          <button id="btn-audio" class="btn" type="button">TV Sound FX: Off</button>
+          <div class="btn-row">
+            <button id="btn-osd" class="btn btn-on" type="button">CH OSD: On</button>
+            <button id="btn-lock" class="btn btn-on" type="button">Legal Lock: On</button>
+          </div>
+        </div>
+
+        <!-- Presets & Editable Copy -->
+        <div class="grp">
+          <h3 class="grp-title">Presets &amp; Copy</h3>
+          <div class="btn-row">
+            
+            <button class="btn" type="button" data-preset="WOTW">WOTW-NX</button>
+          </div>
+          <div class="inputs-grid">
+            <div class="field">
+              <label for="in-intro">Intro Line (CH 02)</label>
+              <input id="in-intro" type="text" value="This port is brought to you by" />
+            </div>
+            <div class="field">
+              <label for="in-creator">Creator Name (CH 03)</label>
+              <input id="in-creator" type="text" value="JohnJames29" />
+            </div>
+            <div class="field">
+              <label for="in-port">Port Name</label>
+              <input id="in-port" type="text" value="WOTW-NX" />
+            </div>
+            <div class="field">
+              <label for="in-publisher">Original Publisher</label>
+              <input id="in-publisher" type="text" value="its respective rights holders" />
+            </div>
+            <div class="field full">
+              <label for="in-game">Original Game Title</label>
+              <input id="in-game" type="text" value="Tom and Jerry: War of the Whiskers" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Export -->
+        <div class="grp">
+          <h3 class="grp-title">Export</h3>
+          <button id="btn-png" class="btn btn-primary" type="button">Export 1280×720 PNG</button>
+          <button id="btn-webm" class="btn" type="button">Record 60fps WebM</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast">Ready</div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =======================================================================
+      // Dimensions & Two-Canvas Architecture
+      // =======================================================================
+      var OUT_W = 1280;
+      var OUT_H = 720;
+
+      // Centered 4:3 CRT glass tube inside the slim dark matte charcoal bezel
+      var TUBE_W = 896;
+      var TUBE_H = 672;
+      var TUBE_X = Math.floor((OUT_W - TUBE_W) / 2); // 192
+      var TUBE_Y = 18;
+      var TUBE_R = 26;
+
+      // Offscreen bezel outer shell dimensions (clean, understated, zero fake speakers)
+      var BEZEL_PAD_X = 28;
+      var BEZEL_PAD_TOP = 16;
+      var BEZEL_PAD_BOT = 30;
+      var BEZEL_X = TUBE_X - BEZEL_PAD_X;
+      var BEZEL_Y = TUBE_Y - BEZEL_PAD_TOP;
+      var BEZEL_W = TUBE_W + BEZEL_PAD_X * 2;
+      var BEZEL_H = TUBE_H + BEZEL_PAD_TOP + BEZEL_PAD_BOT;
+      var BEZEL_R = 20;
+
+      // Exact 8.00s Timeline
+      var T_ON_END  = 0.55;  // 0.00 - 0.55s: CRT power-on dot -> beam -> static expand
+      var T_CH2_END = 2.05;  // 0.55 - 2.05s: CH 02 Intro line
+      var T_FLIP1   = 2.40;  // 2.05 - 2.40s: Channel flip (snow + rolling sync bar)
+      var T_CH3_END = 4.00;  // 2.40 - 4.00s: CH 03 Creator wordmark
+      var T_FLIP2   = 4.35;  // 4.00 - 4.35s: Channel flip (snow + rolling sync bar)
+      var TOTAL     = 8.00;  // 4.35 - 8.00s: CH 04 Legal Notice
+
+      var FONT_SANS = 'system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+      var FONT_MONO = 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Courier New", monospace';
+
+      var PRESETS = {
+        PES: {
+          introLine: 'This port is brought to you by',
+          creator: 'JohnJames29',
+          portName: 'WOTW-NX',
+          gameTitle: 'Tom and Jerry: War of the Whiskers',
+          publisher: 'its respective rights holders',
+          pubShort: ''
+        },
+        WOTW: {
+          introLine: 'This port is brought to you by',
+          creator: 'JohnJames29',
+          portName: 'WOTW-NX',
+          gameTitle: 'Tom and Jerry: War of the Whiskers',
+          publisher: 'its respective rights holders',
+          pubShort: ''
+        }
+      };
+
+      var state = {
+        playing: true,
+        loop: true,
+        scrubbing: false,
+        audioOn: false,
+        showOsd: true,
+        legalLock: true,
+        recording: false,
+        time: 0.0,
+        lastTs: null,
+        presetKey: 'WOTW',
+        copy: Object.assign({}, PRESETS.WOTW),
+        fired: {}
+      };
+
+      // Canvases
+      var mainCanvas, mctx;
+      var screenCanvas, sctx; // Isolated 896x672 4:3 CRT tube content buffer
+      var noiseCanvas, nctx, noiseImg, noiseData32;
+      var bezelCanvas, bctx;  // Cached matte charcoal bezel + recessed shadow
+      var glassCanvas, gctx;  // Cached glass sheen + rounded phosphor vignette
+
+      var toastTimer = null;
+
+      // =======================================================================
+      // Helpers
+      // =======================================================================
+      function byId(id) { return document.getElementById(id); }
+      function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+      function norm(t, a, b) { return clamp((t - a) / (b - a), 0, 1); }
+      function easeOutCubic(x) { return 1 - Math.pow(1 - x, 3); }
+      function easeOutQuint(x) { return 1 - Math.pow(1 - x, 5); }
+
+      function showToast(msg) {
+        var el = byId('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2200);
+      }
+
+      function roundedRectPath(context, x, y, w, h, r) {
+        context.beginPath();
+        context.moveTo(x + r, y);
+        context.lineTo(x + w - r, y);
+        context.quadraticCurveTo(x + w, y, x + w, y + r);
+        context.lineTo(x + w, y + h - r);
+        context.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        context.lineTo(x + r, y + h);
+        context.quadraticCurveTo(x, y + h, x, y + h - r);
+        context.lineTo(x, y + r);
+        context.quadraticCurveTo(x, y, x + r, y);
+        context.closePath();
+      }
+
+      function wrapLines(context, text, maxW) {
+        var words = String(text || '').trim().split(/\s+/).filter(Boolean);
+        var out = [];
+        var line = '';
+        for (var i = 0; i < words.length; i++) {
+          var test = line ? (line + ' ' + words[i]) : words[i];
+          if (context.measureText(test).width > maxW && line) {
+            out.push(line);
+            line = words[i];
+          } else {
+            line = test;
+          }
+        }
+        if (line) out.push(line);
+        return out;
+      }
+
+      // =======================================================================
+      // Pre-rendered Matte Charcoal CRT Bezel (Clean, Zero Fake Plastic Clutter)
+      // =======================================================================
+      function initBezelCache() {
+        bezelCanvas = document.createElement('canvas');
+        bezelCanvas.width = OUT_W;
+        bezelCanvas.height = OUT_H;
+        bctx = bezelCanvas.getContext('2d');
+
+        // Dark matte room background
+        var roomGrad = bctx.createRadialGradient(OUT_W / 2, OUT_H / 2, 180, OUT_W / 2, OUT_H / 2, OUT_W * 0.65);
+        roomGrad.addColorStop(0, '#0c0e13');
+        roomGrad.addColorStop(1, '#040507');
+        bctx.fillStyle = roomGrad;
+        bctx.fillRect(0, 0, OUT_W, OUT_H);
+
+        // Outer matte charcoal CRT bezel chassis
+        bctx.save();
+        bctx.shadowColor = 'rgba(0, 0, 0, 0.85)';
+        bctx.shadowBlur = 32;
+        bctx.shadowOffsetY = 10;
+        roundedRectPath(bctx, BEZEL_X, BEZEL_Y, BEZEL_W, BEZEL_H, BEZEL_R);
+        bctx.fillStyle = '#181a1f';
+        bctx.fill();
+        bctx.restore();
+
+        // Subtle flat bevel highlight on top/outer edge (matte, no glossy AI gradient)
+        bctx.save();
+        roundedRectPath(bctx, BEZEL_X + 0.5, BEZEL_Y + 0.5, BEZEL_W - 1, BEZEL_H - 1, BEZEL_R);
+        bctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+        bctx.lineWidth = 1;
+        bctx.stroke();
+        bctx.restore();
+
+        // Recessed inner lip around the 4:3 glass opening
+        bctx.save();
+        roundedRectPath(bctx, TUBE_X - 7, TUBE_Y - 7, TUBE_W + 14, TUBE_H + 14, TUBE_R + 5);
+        bctx.fillStyle = '#0c0d10';
+        bctx.fill();
+        bctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
+        bctx.lineWidth = 1;
+        bctx.stroke();
+        bctx.restore();
+
+        // Punch a tiny clean dark well for the glass viewport
+        bctx.save();
+        roundedRectPath(bctx, TUBE_X, TUBE_Y, TUBE_W, TUBE_H, TUBE_R);
+        bctx.fillStyle = '#000000';
+        bctx.fill();
+        bctx.restore();
+
+        // Tiny crisp glowing red power LED in the lower right bezel
+        var ledX = BEZEL_X + BEZEL_W - 44;
+        var ledY = TUBE_Y + TUBE_H + 16;
+        bctx.save();
+        // Tiny recessed socket
+        bctx.fillStyle = '#090a0c';
+        bctx.beginPath();
+        bctx.arc(ledX, ledY, 4.5, 0, Math.PI * 2);
+        bctx.fill();
+        // LED glow
+        var lg = bctx.createRadialGradient(ledX, ledY, 0.5, ledX, ledY, 10);
+        lg.addColorStop(0, 'rgba(239, 68, 68, 0.95)');
+        lg.addColorStop(0.35, 'rgba(239, 68, 68, 0.40)');
+        lg.addColorStop(1, 'rgba(239, 68, 68, 0)');
+        bctx.fillStyle = lg;
+        bctx.beginPath();
+        bctx.arc(ledX, ledY, 10, 0, Math.PI * 2);
+        bctx.fill();
+        // Crisp red LED core
+        bctx.fillStyle = '#ef4444';
+        bctx.beginPath();
+        bctx.arc(ledX, ledY, 2.5, 0, Math.PI * 2);
+        bctx.fill();
+        bctx.restore();
+      }
+
+      // =======================================================================
+      // Pre-rendered Glass Sheen, Inner Shadow & Corner Vignette (896x672)
+      // =======================================================================
+      function initGlassCache() {
+        glassCanvas = document.createElement('canvas');
+        glassCanvas.width = TUBE_W;
+        glassCanvas.height = TUBE_H;
+        gctx = glassCanvas.getContext('2d');
+
+        // Soft phosphor tube vignette around edges
+        var vig = gctx.createRadialGradient(TUBE_W / 2, TUBE_H / 2, TUBE_W * 0.30, TUBE_W / 2, TUBE_H / 2, TUBE_W * 0.64);
+        vig.addColorStop(0, 'rgba(0, 0, 0, 0)');
+        vig.addColorStop(0.75, 'rgba(0, 0, 0, 0.16)');
+        vig.addColorStop(1, 'rgba(0, 0, 0, 0.66)');
+        gctx.fillStyle = vig;
+        gctx.fillRect(0, 0, TUBE_W, TUBE_H);
+
+        // Faint top-left curved glass reflection sheen
+        var sheen = gctx.createLinearGradient(0, 0, TUBE_W * 0.55, TUBE_H * 0.42);
+        sheen.addColorStop(0, 'rgba(255, 255, 255, 0.045)');
+        sheen.addColorStop(0.35, 'rgba(255, 255, 255, 0.012)');
+        sheen.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        gctx.fillStyle = sheen;
+        gctx.fillRect(0, 0, TUBE_W, TUBE_H);
+
+        // Recessed inner shadow right along the rounded glass rim
+        gctx.save();
+        roundedRectPath(gctx, 1, 1, TUBE_W - 2, TUBE_H - 2, TUBE_R);
+        gctx.strokeStyle = 'rgba(0, 0, 0, 0.82)';
+        gctx.lineWidth = 8;
+        gctx.stroke();
+        gctx.restore();
+      }
+
+      // =======================================================================
+      // Fast Live Analog Static / Snow Buffer (320x240 Uint32 fill)
+      // =======================================================================
+      function initNoiseBuffer() {
+        noiseCanvas = document.createElement('canvas');
+        noiseCanvas.width = 320;
+        noiseCanvas.height = 240;
+        nctx = noiseCanvas.getContext('2d');
+        noiseImg = nctx.createImageData(320, 240);
+        noiseData32 = new Uint32Array(noiseImg.data.buffer);
+      }
+
+      var lastNoiseFrame = -1;
+      function updateNoise(t) {
+        var frame = Math.floor(t * 30);
+        if (frame === lastNoiseFrame) return;
+        lastNoiseFrame = frame;
+
+        var len = noiseData32.length;
+        for (var i = 0; i < len; i++) {
+          var r = Math.random();
+          var v = r > 0.86 ? 215 + Math.floor(Math.random() * 40)
+                : r < 0.24 ? Math.floor(Math.random() * 26)
+                : 38 + Math.floor(Math.random() * 145);
+          noiseData32[i] = (255 << 24) | (v << 16) | (v << 8) | v;
+        }
+        nctx.putImageData(noiseImg, 0, 0);
+      }
+
+      // =======================================================================
+      // Optional Procedural Web Audio Retro TV Synth
+      // =======================================================================
+      var audioCtx = null;
+      function ensureAudio() {
+        try {
+          if (!audioCtx) {
+            var AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return null;
+            audioCtx = new AC();
+          }
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(function () {});
+          }
+          return audioCtx;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function playPowerOnSound() {
+        if (!state.audioOn || !audioCtx) return;
+        try {
+          var now = audioCtx.currentTime;
+          // Tube degauss thump
+          var thump = audioCtx.createOscillator();
+          var tg = audioCtx.createGain();
+          thump.type = 'triangle';
+          thump.frequency.setValueAtTime(125, now);
+          thump.frequency.exponentialRampToValueAtTime(38, now + 0.22);
+          tg.gain.setValueAtTime(0.11, now);
+          tg.gain.exponentialRampToValueAtTime(0.0001, now + 0.24);
+          thump.connect(tg);
+          tg.connect(audioCtx.destination);
+          thump.start(now);
+          thump.stop(now + 0.26);
+
+          // Subtle nostalgic low chime
+          var chime = audioCtx.createOscillator();
+          var cg = audioCtx.createGain();
+          chime.type = 'sine';
+          chime.frequency.setValueAtTime(220, now + 0.08);
+          cg.gain.setValueAtTime(0.0001, now + 0.08);
+          cg.gain.linearRampToValueAtTime(0.032, now + 0.14);
+          cg.gain.exponentialRampToValueAtTime(0.0001, now + 0.55);
+          chime.connect(cg);
+          cg.connect(audioCtx.destination);
+          chime.start(now + 0.08);
+          chime.stop(now + 0.58);
+        } catch (e) {}
+      }
+
+      function playChannelFlipSound() {
+        if (!state.audioOn || !audioCtx) return;
+        try {
+          var now = audioCtx.currentTime;
+          // Tactile tuner click
+          var click = audioCtx.createOscillator();
+          var cg = audioCtx.createGain();
+          click.type = 'square';
+          click.frequency.setValueAtTime(1600, now);
+          click.frequency.exponentialRampToValueAtTime(240, now + 0.02);
+          cg.gain.setValueAtTime(0.05, now);
+          cg.gain.exponentialRampToValueAtTime(0.0001, now + 0.024);
+          click.connect(cg);
+          cg.connect(audioCtx.destination);
+          click.start(now);
+          click.stop(now + 0.028);
+
+          // Short analog snow burst (~0.19s)
+          var dur = 0.19;
+          var len = Math.floor(audioCtx.sampleRate * dur);
+          var buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+          var data = buf.getChannelData(0);
+          for (var i = 0; i < len; i++) {
+            var env = Math.sin((i / len) * Math.PI);
+            data[i] = (Math.random() * 2 - 1) * env;
+          }
+          var src = audioCtx.createBufferSource();
+          src.buffer = buf;
+
+          var bp = audioCtx.createBiquadFilter();
+          bp.type = 'bandpass';
+          bp.frequency.setValueAtTime(2200, now);
+          bp.Q.setValueAtTime(0.7, now);
+
+          var ng = audioCtx.createGain();
+          ng.gain.setValueAtTime(0.075, now);
+          ng.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+          src.connect(bp);
+          bp.connect(ng);
+          ng.connect(audioCtx.destination);
+          src.start(now);
+        } catch (e) {}
+      }
+
+      function checkAudioEvents(t) {
+        if (!state.playing || !state.audioOn) return;
+        if (t >= 0.01 && !state.fired.powerOn) {
+          state.fired.powerOn = true;
+          playPowerOnSound();
+        }
+        if (t >= T_CH2_END && !state.fired.flip1) {
+          state.fired.flip1 = true;
+          playChannelFlipSound();
+        }
+        if (t >= T_CH3_END && !state.fired.flip2) {
+          state.fired.flip2 = true;
+          playChannelFlipSound();
+        }
+      }
+
+      // =======================================================================
+      // Tube Drawing Helpers (all coordinates in 896x672 screenCanvas space)
+      // =======================================================================
+      function drawSnow(target, alpha, rollingPos) {
+        target.save();
+        target.globalAlpha = alpha;
+        target.imageSmoothingEnabled = false;
+        target.drawImage(noiseCanvas, 0, 0, TUBE_W, TUBE_H);
+        target.imageSmoothingEnabled = true;
+
+        if (typeof rollingPos === 'number') {
+          var by = Math.floor(rollingPos * (TUBE_H + 120)) - 60;
+          var barGrad = target.createLinearGradient(0, by - 42, 0, by + 42);
+          barGrad.addColorStop(0, 'rgba(0,0,0,0)');
+          barGrad.addColorStop(0.45, 'rgba(0,0,0,0.72)');
+          barGrad.addColorStop(0.5, 'rgba(255,255,255,0.22)');
+          barGrad.addColorStop(0.55, 'rgba(0,0,0,0.72)');
+          barGrad.addColorStop(1, 'rgba(0,0,0,0)');
+          target.fillStyle = barGrad;
+          target.fillRect(0, by - 42, TUBE_W, 84);
+        }
+        target.restore();
+      }
+
+      function drawChannelOSD(target, label, localT, maxHold) {
+        if (!state.showOsd) return;
+        if (localT < 0 || localT > maxHold) return;
+        var fadeIn = localT < 0.05 ? localT / 0.05 : 1;
+        var fadeOut = localT > maxHold - 0.22 ? (maxHold - localT) / 0.22 : 1;
+        var alpha = clamp(Math.min(fadeIn, fadeOut), 0, 1) * 0.94;
+
+        target.save();
+        target.globalAlpha = alpha;
+        target.textAlign = 'right';
+        target.textBaseline = 'top';
+        target.font = '700 28px ' + FONT_MONO;
+        target.fillStyle = 'rgba(0, 0, 0, 0.78)';
+        target.fillText(label, TUBE_W - 38 + 2, 30 + 2);
+        target.fillStyle = '#4ade80';
+        target.shadowColor = 'rgba(74, 222, 128, 0.55)';
+        target.shadowBlur = 8;
+        target.fillText(label, TUBE_W - 38, 30);
+        target.restore();
+      }
+
+      // =======================================================================
+      // 8.00s Sequence Beat Renderers (896x672)
+      // =======================================================================
+      function drawPowerOn(target, t) {
+        target.fillStyle = '#000000';
+        target.fillRect(0, 0, TUBE_W, TUBE_H);
+
+        if (t < 0.12) {
+          // Dot appears
+          var dp = easeOutCubic(norm(t, 0.0, 0.12));
+          target.save();
+          target.fillStyle = '#ffffff';
+          target.shadowColor = '#e2e8f0';
+          target.shadowBlur = 22;
+          target.beginPath();
+          target.arc(TUBE_W / 2, TUBE_H / 2, 3 + dp * 6, 0, Math.PI * 2);
+          target.fill();
+          target.restore();
+        } else if (t < 0.32) {
+          // Horizontal beam snaps across
+          var hp = easeOutQuint(norm(t, 0.12, 0.32));
+          var bw = Math.max(16, TUBE_W * hp);
+          var bh = 3 + (1 - hp) * 5;
+          target.save();
+          target.fillStyle = '#ffffff';
+          target.shadowColor = '#cbd5e1';
+          target.shadowBlur = 18;
+          target.fillRect(TUBE_W / 2 - bw / 2, TUBE_H / 2 - bh / 2, bw, bh);
+          target.restore();
+        } else {
+          // Vertical expansion into live analog static/snow
+          var vp = easeOutCubic(norm(t, 0.32, T_ON_END));
+          var hOpen = Math.max(6, TUBE_H * vp);
+          var topY = (TUBE_H - hOpen) / 2;
+          target.save();
+          target.beginPath();
+          target.rect(0, topY, TUBE_W, hOpen);
+          target.clip();
+          drawSnow(target, 0.88, norm(t, 0.32, T_ON_END));
+          var flash = Math.max(0, 1 - norm(t, 0.32, 0.44)) * 0.45;
+          if (flash > 0.01) {
+            target.fillStyle = 'rgba(255,255,255,' + flash.toFixed(3) + ')';
+            target.fillRect(0, topY, TUBE_W, hOpen);
+          }
+          target.restore();
+        }
+      }
+
+      function drawChannelFlip(target, t, start, end) {
+        var p = norm(t, start, end);
+        target.fillStyle = '#090a0d';
+        target.fillRect(0, 0, TUBE_W, TUBE_H);
+        drawSnow(target, 0.78 + Math.sin(p * Math.PI) * 0.22, p * 1.45);
+        var midFlash = Math.pow(Math.sin(p * Math.PI), 4) * 0.24;
+        if (midFlash > 0.01) {
+          target.fillStyle = 'rgba(255,255,255,' + midFlash.toFixed(3) + ')';
+          target.fillRect(0, 0, TUBE_W, TUBE_H);
+        }
+      }
+
+      function drawCH02Intro(target, t) {
+        var localT = t - T_ON_END;
+        var bg = target.createRadialGradient(TUBE_W / 2, TUBE_H / 2, 70, TUBE_W / 2, TUBE_H / 2, TUBE_W * 0.7);
+        bg.addColorStop(0, '#101218');
+        bg.addColorStop(1, '#06070a');
+        target.fillStyle = bg;
+        target.fillRect(0, 0, TUBE_W, TUBE_H);
+
+        if (localT < 0.16) {
+          drawSnow(target, (1 - localT / 0.16) * 0.30, null);
+        }
+
+        var fadeIn = easeOutCubic(norm(localT, 0.08, 0.42));
+        var fadeOut = 1 - norm(t, T_CH2_END - 0.22, T_CH2_END);
+        var alpha = clamp(fadeIn * fadeOut, 0, 1);
+
+        target.save();
+        target.globalAlpha = alpha;
+        target.textAlign = 'center';
+        target.textBaseline = 'middle';
+        target.fillStyle = '#e2e8f0';
+        target.font = '500 32px ' + FONT_SANS;
+        var lines = wrapLines(target, state.copy.introLine || 'This port is brought to you by', TUBE_W - 140);
+        var y = TUBE_H / 2 - ((lines.length - 1) * 42) / 2;
+        for (var i = 0; i < lines.length; i++) {
+          target.fillText(lines[i], TUBE_W / 2, y + i * 42);
+        }
+        target.restore();
+
+        drawChannelOSD(target, 'CH 02', localT, 1.25);
+      }
+
+      function drawCH03Creator(target, t) {
+        var localT = t - T_FLIP1;
+        var bg = target.createRadialGradient(TUBE_W / 2, TUBE_H / 2, 70, TUBE_W / 2, TUBE_H / 2, TUBE_W * 0.7);
+        bg.addColorStop(0, '#11141c');
+        bg.addColorStop(1, '#06070a');
+        target.fillStyle = bg;
+        target.fillRect(0, 0, TUBE_W, TUBE_H);
+
+        if (localT < 0.14) {
+          drawSnow(target, (1 - localT / 0.14) * 0.26, null);
+        }
+
+        var fadeIn = easeOutCubic(norm(localT, 0.08, 0.38));
+        var fadeOut = 1 - norm(t, T_CH3_END - 0.22, T_CH3_END);
+        var alpha = clamp(fadeIn * fadeOut, 0, 1);
+        var scale = 0.98 + 0.02 * easeOutCubic(norm(localT, 0.08, 0.65));
+
+        target.save();
+        target.globalAlpha = alpha;
+        target.translate(TUBE_W / 2, TUBE_H / 2);
+        target.scale(scale, scale);
+        target.textAlign = 'center';
+        target.textBaseline = 'middle';
+        target.fillStyle = '#ffffff';
+        target.shadowColor = 'rgba(226, 232, 240, 0.30)';
+        target.shadowBlur = 16;
+        target.font = '800 76px ' + FONT_SANS;
+        target.fillText((state.copy.creator || 'JohnJames29').trim(), 0, 0);
+        target.restore();
+
+        drawChannelOSD(target, 'CH 03', localT, 1.30);
+      }
+
+      function drawCH04Legal(target, t) {
+        var localT = t - T_FLIP2;
+        var dur = TOTAL - T_FLIP2; // 3.65s
+
+        var port = (state.copy.portName || 'WOTW-NX').trim();
+        var game = (state.copy.gameTitle || 'Tom and Jerry: War of the Whiskers').trim();
+        var pub = (state.copy.publisher || 'its respective rights holders').trim();
+        var pubShort = (state.copy.pubShort || '').trim();
+        var isGeneric = pub.toLowerCase().indexOf('respective') !== -1;
+
+        target.fillStyle = '#07080b';
+        target.fillRect(0, 0, TUBE_W, TUBE_H);
+
+        if (!state.legalLock && localT < 0.12) {
+          drawSnow(target, (1 - localT / 0.12) * 0.22, null);
+        }
+
+        var fadeIn = easeOutCubic(norm(localT, 0.04, 0.22));
+        var fadeOut = 1 - norm(t, TOTAL - 0.16, TOTAL);
+        var alpha = clamp(fadeIn * fadeOut, 0, 1);
+
+        target.save();
+        target.globalAlpha = alpha;
+        target.textAlign = 'center';
+        target.textBaseline = 'middle';
+
+        // 1. Calm header
+        target.fillStyle = 'rgba(226, 232, 240, 0.85)';
+        target.font = '700 22px ' + FONT_MONO;
+        target.fillText('LEGAL NOTICE', TUBE_W / 2, 74);
+
+        // 2. CENTER OF ATTENTION: Headline-scale Amber & Red banners
+        var freeText = port.toUpperCase() + ' IS FREE AND NOT FOR SALE.';
+        var scamText = 'IF YOU PAID FOR THIS PORT, YOU GOT SCAMMED.';
+
+        // Amber banner
+        target.font = '800 31px ' + FONT_SANS;
+        var pillW = Math.min(TUBE_W - 84, Math.max(660, target.measureText(freeText).width + 64));
+        var pillH = 66;
+        var pillX = (TUBE_W - pillW) / 2;
+        var pillY = 122;
+
+        target.save();
+        roundedRectPath(target, pillX, pillY, pillW, pillH, 12);
+        target.fillStyle = 'rgba(250, 204, 21, 0.15)';
+        target.fill();
+        target.strokeStyle = '#facc15';
+        target.lineWidth = 3;
+        target.stroke();
+        target.restore();
+
+        target.fillStyle = '#fde047';
+        target.fillText(freeText, TUBE_W / 2, pillY + pillH / 2 + 1);
+
+        // Red banner directly underneath
+        target.font = '900 27px ' + FONT_SANS;
+        var scamW = Math.min(TUBE_W - 84, Math.max(660, target.measureText(scamText).width + 54));
+        var scamH = 60;
+        var scamX = (TUBE_W - scamW) / 2;
+        var scamY = 204;
+
+        target.save();
+        roundedRectPath(target, scamX, scamY, scamW, scamH, 12);
+        target.fillStyle = 'rgba(239, 68, 68, 0.14)';
+        target.fill();
+        target.strokeStyle = '#ef4444';
+        target.lineWidth = 3;
+        target.stroke();
+        target.restore();
+
+        target.fillStyle = '#fca5a5';
+        target.fillText(scamText, TUBE_W / 2, scamY + scamH / 2 + 1);
+
+        // Subtle divider rule separating headline warnings from readable legal body
+        target.fillStyle = 'rgba(255, 255, 255, 0.14)';
+        target.fillRect(110, 294, TUBE_W - 220, 1);
+
+        // 3. Large, well-spaced supporting paragraphs (720p Switch handheld ready)
+        var p1 = isGeneric
+          ? game + ' is the intellectual property of its respective rights holders.'
+          : game + ' is the intellectual property of ' + pub + ' and its respective rights holders.';
+        var p2 = pubShort
+          ? port + ' is an unofficial, fan-made Nintendo Switch port. This project is not affiliated with, authorized by, or endorsed by Nintendo, ' + pubShort + ', or the original game\'s rights holders.'
+          : port + ' is an unofficial, fan-made Nintendo Switch port. This project is not affiliated with, authorized by, or endorsed by Nintendo or the original game\'s rights holders.';
+        var p3 = 'Users must supply their own lawfully obtained original game files and comply with applicable copyright laws. All trademarks, assets, and content belong to their respective owners.';
+
+        target.fillStyle = '#e2e8f0';
+        target.font = '400 21px ' + FONT_SANS;
+
+        var maxW = TUBE_W - 116; // 780px crisp readable line length inside 4:3 tube
+        var blocks = [
+          wrapLines(target, p1, maxW),
+          wrapLines(target, p2, maxW),
+          wrapLines(target, p3, maxW)
+        ];
+
+        var y = 338;
+        for (var b = 0; b < blocks.length; b++) {
+          var lines = blocks[b];
+          for (var i = 0; i < lines.length; i++) {
+            target.fillText(lines[i], TUBE_W / 2, y);
+            y += 29;
+          }
+          y += 18; // generous paragraph breathing room
+        }
+
+        // Subtle bottom progress hairline for CH 04
+        var p = clamp(localT / dur, 0, 1);
+        target.fillStyle = 'rgba(255, 255, 255, 0.12)';
+        target.fillRect(48, TUBE_H - 22, TUBE_W - 96, 4);
+        target.fillStyle = '#facc15';
+        target.fillRect(48, TUBE_H - 22, Math.round((TUBE_W - 96) * p), 4);
+
+        target.restore();
+
+        drawChannelOSD(target, 'CH 04', localT, 1.35);
+      }
+
+      // =======================================================================
+      // Bulletproof Two-Canvas Compositor
+      // =======================================================================
+      function renderFrame(t) {
+        updateNoise(t);
+
+        // 1. Render TV content onto isolated offscreen screenCanvas (896x672)
+        sctx.setTransform(1, 0, 0, 1, 0, 0);
+        sctx.globalAlpha = 1;
+        sctx.shadowBlur = 0;
+
+        var isFlip = (t >= T_CH2_END && t < T_FLIP1) || (t >= T_CH3_END && t < T_FLIP2);
+        var jitterX = 0;
+        var phaseLabel = 'POWER ON';
+
+        if (t < T_ON_END) {
+          drawPowerOn(sctx, t);
+          phaseLabel = 'POWER ON';
+        } else if (t < T_CH2_END) {
+          drawCH02Intro(sctx, t);
+          phaseLabel = 'CH 02 · INTRO';
+        } else if (t < T_FLIP1) {
+          drawChannelFlip(sctx, t, T_CH2_END, T_FLIP1);
+          jitterX = (Math.random() - 0.5) * 12;
+          phaseLabel = 'CHANNEL FLIP';
+        } else if (t < T_CH3_END) {
+          drawCH03Creator(sctx, t);
+          phaseLabel = 'CH 03 · CREATOR';
+        } else if (t < T_FLIP2) {
+          drawChannelFlip(sctx, t, T_CH3_END, T_FLIP2);
+          jitterX = (Math.random() - 0.5) * 12;
+          phaseLabel = 'CHANNEL FLIP';
+        } else {
+          drawCH04Legal(sctx, t);
+          phaseLabel = 'CH 04 · LEGAL NOTICE';
+        }
+
+        // 2. Paint clean matte charcoal CRT bezel onto main 1280x720 canvas
+        mctx.setTransform(1, 0, 0, 1, 0, 0);
+        mctx.drawImage(bezelCanvas, 0, 0);
+
+        // 3. Clip strictly to the 4:3 rounded phosphor glass aperture & composite screenCanvas
+        mctx.save();
+        roundedRectPath(mctx, TUBE_X, TUBE_Y, TUBE_W, TUBE_H, TUBE_R);
+        mctx.clip();
+
+        mctx.drawImage(screenCanvas, TUBE_X + jitterX, TUBE_Y);
+        if (jitterX !== 0) {
+          mctx.fillStyle = '#090a0d';
+          if (jitterX > 0) mctx.fillRect(TUBE_X, TUBE_Y, jitterX, TUBE_H);
+          else mctx.fillRect(TUBE_X + TUBE_W + jitterX, TUBE_Y, -jitterX, TUBE_H);
+        }
+
+        // Fine scanlines + subtle aperture grille (Legal Readability Lock lowers alpha on CH 04)
+        var onLegal = t >= T_FLIP2;
+        var scanAlpha = (onLegal && state.legalLock) ? 0.08 : (isFlip ? 0.22 : 0.16);
+        mctx.fillStyle = 'rgba(0, 0, 0, ' + scanAlpha + ')';
+        for (var y = TUBE_Y + 1; y < TUBE_Y + TUBE_H; y += 3) {
+          mctx.fillRect(TUBE_X, y, TUBE_W, 1);
+        }
+
+        var grilleAlpha = (onLegal && state.legalLock) ? 0.01 : 0.025;
+        mctx.fillStyle = 'rgba(255, 255, 255, ' + grilleAlpha + ')';
+        for (var x = TUBE_X; x < TUBE_X + TUBE_W; x += 6) {
+          mctx.fillRect(x, TUBE_Y, 1, TUBE_H);
+        }
+
+        // Curved glass reflection sheen, recessed shadow & vignette
+        mctx.drawImage(glassCanvas, TUBE_X, TUBE_Y);
+        mctx.restore();
+
+        // 4. Update HUD & scrubber
+        byId('hdr-phase').textContent = phaseLabel;
+        byId('hdr-time').textContent = t.toFixed(2) + 's / ' + TOTAL.toFixed(2) + 's';
+        var pct = clamp(t / TOTAL, 0, 1) * 100;
+        byId('scrub-fill').style.width = pct + '%';
+        byId('scrub-thumb').style.left = pct + '%';
+      }
+
+      // =======================================================================
+      // Animation Loop & 60fps WebM Recorder
+      // =======================================================================
+      function tick(ts) {
+        if (state.lastTs === null) state.lastTs = ts;
+        var dt = Math.min((ts - state.lastTs) / 1000, 0.05);
+        state.lastTs = ts;
+
+        if (state.playing && !state.scrubbing) {
+          state.time += dt;
+          checkAudioEvents(state.time);
+          if (state.time >= TOTAL) {
+            if (state.recording) {
+              state.time = TOTAL;
+              state.playing = false;
+              byId('btn-play').textContent = 'Play';
+            } else if (state.loop) {
+              state.time = 0;
+              state.fired = {};
+            } else {
+              state.time = TOTAL;
+              state.playing = false;
+              byId('btn-play').textContent = 'Play';
+            }
+          }
+        }
+
+        renderFrame(state.time);
+        requestAnimationFrame(tick);
+      }
+
+      function recordWebM() {
+        if (state.recording) return;
+        if (typeof MediaRecorder === 'undefined' || !mainCanvas.captureStream) {
+          showToast('WebM recording not supported in this browser');
+          return;
+        }
+        try {
+          var stream = mainCanvas.captureStream(60);
+          var mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9')
+            ? 'video/webm;codecs=vp9'
+            : 'video/webm';
+          var rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 6000000 });
+          var chunks = [];
+
+          rec.ondataavailable = function (e) {
+            if (e.data && e.data.size > 0) chunks.push(e.data);
+          };
+          rec.onstop = function () {
+            state.recording = false;
+            var btn = byId('btn-webm');
+            btn.disabled = false;
+            btn.classList.remove('btn-rec');
+            btn.textContent = 'Record 60fps WebM';
+
+            var blob = new Blob(chunks, { type: mime });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.download = (state.copy.portName || 'wotw-nx').toLowerCase() + '-crt-8s.webm';
+            a.href = url;
+            a.click();
+            setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+            showToast('Saved 60fps WebM video');
+          };
+
+          state.recording = true;
+          state.time = 0;
+          state.fired = {};
+          state.playing = true;
+          byId('btn-play').textContent = 'Pause';
+          var btn = byId('btn-webm');
+          btn.disabled = true;
+          btn.classList.add('btn-rec');
+          btn.textContent = 'Recording 8.0s...';
+
+          rec.start();
+          setTimeout(function () {
+            if (rec.state !== 'inactive') rec.stop();
+          }, 8150);
+        } catch (err) {
+          state.recording = false;
+          showToast('Recording failed to start');
+        }
+      }
+
+      // =======================================================================
+      // UI Wiring & Presets
+      // =======================================================================
+      function applyPreset(key) {
+        state.presetKey = key;
+        state.copy = Object.assign({}, PRESETS[key]);
+        byId('in-intro').value = state.copy.introLine;
+        byId('in-creator').value = state.copy.creator;
+        byId('in-port').value = state.copy.portName;
+        byId('in-game').value = state.copy.gameTitle;
+        byId('in-publisher').value = state.copy.publisher;
+        document.querySelectorAll('[data-preset]').forEach(function (el) {
+          el.classList.toggle('btn-amber', el.getAttribute('data-preset') === key);
+        });
+      }
+
+      function init() {
+        mainCanvas = byId('main-canvas');
+        mctx = mainCanvas.getContext('2d');
+
+        screenCanvas = document.createElement('canvas');
+        screenCanvas.width = TUBE_W;
+        screenCanvas.height = TUBE_H;
+        sctx = screenCanvas.getContext('2d');
+
+        initBezelCache();
+        initGlassCache();
+        initNoiseBuffer();
+
+        // Playback controls
+        byId('btn-play').addEventListener('click', function () {
+          if (state.audioOn) ensureAudio();
+          state.playing = !state.playing;
+          byId('btn-play').textContent = state.playing ? 'Pause' : 'Play';
+        });
+        byId('btn-replay').addEventListener('click', function () {
+          if (state.audioOn) ensureAudio();
+          state.time = 0;
+          state.fired = {};
+          state.playing = true;
+          byId('btn-play').textContent = 'Pause';
+        });
+        byId('btn-loop').addEventListener('click', function () {
+          state.loop = !state.loop;
+          byId('btn-loop').textContent = 'Loop: ' + (state.loop ? 'On' : 'Off');
+          byId('btn-loop').classList.toggle('btn-on', state.loop);
+        });
+        document.querySelectorAll('[data-jump]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.time = parseFloat(btn.getAttribute('data-jump'));
+            state.fired = {};
+            renderFrame(state.time);
+          });
+        });
+
+        // Audio & display toggles
+        byId('btn-audio').addEventListener('click', function () {
+          state.audioOn = !state.audioOn;
+          if (state.audioOn) {
+            ensureAudio();
+            showToast('TV Sound FX enabled');
+          }
+          byId('btn-audio').textContent = 'TV Sound FX: ' + (state.audioOn ? 'On' : 'Off');
+          byId('btn-audio').classList.toggle('btn-on', state.audioOn);
+        });
+        byId('btn-osd').addEventListener('click', function () {
+          state.showOsd = !state.showOsd;
+          byId('btn-osd').textContent = 'CH OSD: ' + (state.showOsd ? 'On' : 'Off');
+          byId('btn-osd').classList.toggle('btn-on', state.showOsd);
+        });
+        byId('btn-lock').addEventListener('click', function () {
+          state.legalLock = !state.legalLock;
+          byId('btn-lock').textContent = 'Legal Lock: ' + (state.legalLock ? 'On' : 'Off');
+          byId('btn-lock').classList.toggle('btn-on', state.legalLock);
+        });
+
+        // Presets & live editable copy
+        document.querySelectorAll('[data-preset]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            applyPreset(btn.getAttribute('data-preset'));
+            showToast('Loaded ' + btn.textContent + ' preset');
+          });
+        });
+        byId('in-intro').addEventListener('input', function (e) { state.copy.introLine = e.target.value; });
+        byId('in-creator').addEventListener('input', function (e) { state.copy.creator = e.target.value; });
+        byId('in-port').addEventListener('input', function (e) { state.copy.portName = e.target.value; });
+        byId('in-game').addEventListener('input', function (e) { state.copy.gameTitle = e.target.value; });
+        byId('in-publisher').addEventListener('input', function (e) {
+          state.copy.publisher = e.target.value;
+          state.copy.pubShort = '';
+        });
+
+        // Timeline scrubber
+        var scrub = byId('scrubber');
+        function scrubTo(clientX) {
+          var r = scrub.getBoundingClientRect();
+          state.time = clamp((clientX - r.left) / r.width, 0, 1) * TOTAL;
+          state.fired = {};
+        }
+        scrub.addEventListener('pointerdown', function (e) {
+          state.scrubbing = true;
+          if (scrub.setPointerCapture) scrub.setPointerCapture(e.pointerId);
+          scrubTo(e.clientX);
+        });
+        scrub.addEventListener('pointermove', function (e) {
+          if (state.scrubbing) scrubTo(e.clientX);
+        });
+        scrub.addEventListener('pointerup', function () {
+          state.scrubbing = false;
+        });
+
+        // Exports
+        byId('btn-png').addEventListener('click', function () {
+          renderFrame(state.time);
+          var a = document.createElement('a');
+          a.download = (state.copy.portName || 'wotw-nx').toLowerCase() + '-crt-1280x720.png';
+          a.href = mainCanvas.toDataURL('image/png');
+          a.click();
+          showToast('Exported 1280×720 PNG');
+        });
+        byId('btn-webm').addEventListener('click', recordWebM);
+
+
+      window.wotwStartup = {
+        durationMs: 8000,
+        render: function(seconds) {
+          state.playing = false; state.time = clamp(seconds, 0, TOTAL);
+          lastNoiseFrame = -1;
+          var seed = 0x574f5457 ^ Math.floor(state.time * 30);
+          var random = Math.random;
+          Math.random = function() { seed ^= seed << 13; seed ^= seed >>> 17; seed ^= seed << 5; return (seed >>> 0) / 4294967296; };
+          try { renderFrame(state.time); } finally { Math.random = random; }
+          return mainCanvas.toDataURL('image/png');
+        }
+      };
+        applyPreset('WOTW');
+        renderFrame(state.time);
+        requestAnimationFrame(tick);
+      }
+
+      window.addEventListener('DOMContentLoaded', init);
+    })();
+  </script>
+</body>
+</html>

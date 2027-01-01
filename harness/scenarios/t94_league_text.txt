@@ -1,0 +1,34 @@
+# v0.93 (from t92_menus): original-style list menus without BACK/CONTINUE rows - one capture per page (profiles, mode, classic, players, settings, roster START, hub, replace, menu, abandon).
+connect 1
+at 1100
+press PLUS
+wait 60
+capture title_prof
+wait 2
+press B
+wait 150
+press B
+wait 90
+press B
+wait 90
+poke 16A245:01010101010101010101010101
+poke 16A23A:0101010101010101010101
+wait 2
+press DOWN
+wait 30
+press DOWN
+wait 30
+press B
+wait 90
+capture m_mode
+press DOWN
+wait 20
+press DOWN
+wait 20
+capture l_mode
+press B
+wait 60
+capture l_players
+wait 5
+capture l_players2
+quit

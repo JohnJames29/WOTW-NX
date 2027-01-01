@@ -1,0 +1,8 @@
+{
+  "nro_bytes": 50342821,
+  "nro_sha256": "6d5d6185fdd3465648c01f80c08d7f89ccca967af97d57814e7bad861657ac79",
+  "style": "unified",
+  "version": "1.0.0",
+  "translation_units": 80,
+  "compiler": "aarch64-none-elf-g++.exe (devkitA64) 16.1.0"
+}

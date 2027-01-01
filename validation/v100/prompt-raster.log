@@ -1,0 +1,5 @@
+[tournament-ui] optional art MED1 unavailable
+[tournament-ui] optional art MED2 unavailable
+[tournament-ui] optional art MED3 unavailable
+[tournament-ui] atlas 1024x1024 sprites=43 fonts=1/1 portraits=11
+{"passed":true,"raster_checks":219,"method":"production atlas and host menu quads, bilinear texture sampling, alpha threshold 16","widths":[640,1280,1920],"visible_height_at_720p":41,"max_aspect_error_pixels":1,"hardware_tested":false}

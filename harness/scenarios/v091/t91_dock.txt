@@ -1,0 +1,55 @@
+connect 1
+at 1100
+press PLUS
+wait 60
+press B
+wait 150
+press B
+wait 90
+wait 26
+poke 16A245:01010101010101010101010101
+poke 16A23A:0101010101010101010101
+wait 2
+press DOWN
+wait 30
+press DOWN
+wait 30
+press B
+wait 60
+wait 1
+capture mode
+press B
+wait 60
+wait 1
+capture hub
+handheld
+wait 30
+capture h1
+wait 3
+press R
+wait 20
+capture h2
+wait 3
+docked
+wait 30
+capture d1
+wait 3
+press B
+wait 20
+capture d2
+wait 3
+handheld
+wait 2
+docked
+wait 30
+capture d3
+wait 3
+press B
+wait 400
+handheld
+wait 60
+capture m1
+docked
+wait 60
+capture m2
+quit

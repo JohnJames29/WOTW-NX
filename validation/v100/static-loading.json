@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "asset": "GFX/FE/LOAD_ENB.xmf",
+  "resource": "LENB",
+  "width": 512,
+  "height": 512,
+  "decoded_rgba_bytes": 1048576,
+  "decoded_sha256": "2ce94a414b23230d1ceb401f6bc26b6d9cd5e488a0958972c0e4a309ca0d553e",
+  "native_and_wasm_pixels_identical": true,
+  "cover_unmodified_and_static": true,
+  "game_pixels_in_public_package": false,
+  "physical_gpu_tested": false
+}

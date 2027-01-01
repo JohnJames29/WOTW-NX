@@ -1,0 +1,40 @@
+{
+  "passed": true,
+  "runtime_sha256": "6d5d6185fdd3465648c01f80c08d7f89ccca967af97d57814e7bad861657ac79",
+  "runtime_rebuilt": false,
+  "runtime_changed": false,
+  "unchanged_production_source_files": 164,
+  "changed_files": [
+    "docs/V100_VALIDATION.md",
+    "INSTALL.md",
+    "README.md",
+    "RELEASE_NOTES.md",
+    "web/app.js",
+    "web/BUILDING.md",
+    "web/index.html",
+    "web/prepare.js",
+    "web/START-HERE.txt",
+    "web/tests/browser.mjs",
+    "web/tests/integration.mjs"
+  ],
+  "previous_release_checksums_verified": 22,
+  "browser_disc_updates": {
+    "iso": {
+      "crc_ok": true,
+      "game_assets_match_legacy_installer": 453,
+      "runtime_matches": true,
+      "user_files_omitted": true,
+      "overlay_preserves_records": 4
+    },
+    "xiso": {
+      "crc_ok": true,
+      "game_assets_match_legacy_installer": 453,
+      "runtime_matches": true,
+      "user_files_omitted": true,
+      "overlay_preserves_records": 4
+    }
+  },
+  "integration_overlay_preserved_records": 6,
+  "physical_switch_accessed": false,
+  "published": false
+}

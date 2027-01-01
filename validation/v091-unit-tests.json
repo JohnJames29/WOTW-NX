@@ -1,0 +1,8 @@
+{
+  "tournament091_tests": "passed (asan+ubsan): brackets 2..32 with byes, knockout series, league scoring/Purrfect, FFA playoff replay, mini-elimination playoff with series, playoff seeding/byes by standings, teams/tag validation, names/palette, TOR2 round trips incl. 32-entrant 496-match league, corruption/validation rejection, match-rule range, v0.90 migration, simulations",
+  "tournament090_tests": "passed (v0.90 model kept for migration)",
+  "audioinput081_audio_tests": "passed (asan+ubsan, Linux build of the stub); re-arm status now READY without STARVED",
+  "face_patch_finder": "reproduces the registered v0.90 profile exactly; v0.91 sites 0x54F34/0x54F3C/0x54F50/0x54F70 (PS2 mapping B,A,Y,X verified by disassembly)",
+  "candidate_controls_tests": "not run: the unicorn Python package could not be installed in the offline build environment",
+  "features081_host_menu_tests": "not run: stale since v0.90 (glyph structure changed before v0.91); host menu unchanged in v0.91"
+}

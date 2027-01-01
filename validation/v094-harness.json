@@ -1,0 +1,1437 @@
+{
+ "candidate": "0.94.0",
+ "build": "follow-up (FAST FINISH + feature-hook register file)",
+ "harness_only": true,
+ "switch_verified": false,
+ "groups": [
+  {
+   "group": "lane F: FAST FINISH (follow-up build)",
+   "dir": "v094_ff_F",
+   "runs": [
+    {
+     "name": "ff_team",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": [],
+     "spectator_fast_finish": 0
+    },
+    {
+     "name": "ff_ffa",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": [],
+     "spectator_fast_finish": 0
+    },
+    {
+     "name": "ff_watch",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": [],
+     "spectator_fast_finish": 1
+    },
+    {
+     "name": "ff_watch_none",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": [],
+     "spectator_fast_finish": 0
+    }
+   ]
+  },
+  {
+   "group": "lane V (follow-up build)",
+   "dir": "v094_ff",
+   "runs": [
+    {
+     "name": "ach_opts",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "bossa2",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": [
+      36
+     ]
+    },
+    {
+     "name": "fragile",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": [
+      51
+     ]
+    },
+    {
+     "name": "meow",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": [
+      50
+     ]
+    },
+    {
+     "name": "fear",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": [
+      10,
+      53,
+      52
+     ]
+    },
+    {
+     "name": "dynamic",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": [
+      53,
+      52
+     ]
+    },
+    {
+     "name": "spin",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": [
+      11,
+      52
+     ]
+    },
+    {
+     "name": "kbcreate",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "kbrename",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "kbtour",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "boot",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "costume",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": [
+      13,
+      15
+     ]
+    },
+    {
+     "name": "retro",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": [
+      13,
+      15
+     ]
+    },
+    {
+     "name": "retro2",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": [
+      13,
+      15
+     ]
+    },
+    {
+     "name": "relaunch",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "cheatcost",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": [
+      13,
+      15
+     ]
+    },
+    {
+     "name": "league_text",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    }
+   ]
+  },
+  {
+   "group": "lane A (follow-up build)",
+   "dir": "v093_v094_ff",
+   "runs": [
+    {
+     "name": "t92_random",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "t92_elim8",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "t92_cpuskin",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "t92_league",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "t92_tag",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "t91_draw",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "t91_team",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "t91_series",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "r_elim32",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "g_ice4",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "g_desert4",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "g_chal_win1",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "g_quick_end2",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "g_dock_ice",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "gob_ice4",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    }
+   ]
+  },
+  {
+   "group": "lane B (follow-up build)",
+   "dir": "v093_v094_ff",
+   "runs": [
+    {
+     "name": "t93_menus",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "t93_colors",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "t93_colors_orig",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "t93_ach",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "t93_purrfect",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "t93_unfair",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "t93_extreme",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    }
+   ]
+  },
+  {
+   "group": "profiles (follow-up build)",
+   "dir": "v093p_v094_ff",
+   "runs": [
+    {
+     "name": "create1",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "create2",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "create3",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "create4",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "select1",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "select2",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "select3",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "select4",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "rename",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    }
+   ]
+  },
+  {
+   "group": "stage achievements W1 (follow-up build)",
+   "dir": "v094_ff_W1",
+   "runs": [
+    {
+     "name": "sw_a0",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": [
+      19
+     ]
+    },
+    {
+     "name": "sw_a1p",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": [
+      20
+     ]
+    },
+    {
+     "name": "sw_a2",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": [
+      21
+     ]
+    },
+    {
+     "name": "sw_a3",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": [
+      22
+     ]
+    },
+    {
+     "name": "sw_a4",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": [
+      23
+     ]
+    },
+    {
+     "name": "sw_a6",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": [
+      25
+     ]
+    },
+    {
+     "name": "sw_a7",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": [
+      26
+     ]
+    },
+    {
+     "name": "sw_a8",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": [
+      27
+     ]
+    },
+    {
+     "name": "sw_a9",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": [
+      28
+     ]
+    },
+    {
+     "name": "sw_a11",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": [
+      29
+     ]
+    },
+    {
+     "name": "map_pos",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": [
+      30
+     ]
+    },
+    {
+     "name": "cost4",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": [
+      13,
+      55
+     ]
+    }
+   ]
+  },
+  {
+   "group": "stage achievements W2 (follow-up build)",
+   "dir": "v094_ff_W2",
+   "runs": [
+    {
+     "name": "sw_a0_nohid",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "neg_a5_first",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "neg_a2_bare",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "neg_a7_blast",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "neg_a0_item8",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "neg_a4_bare",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "neg_a11_bare",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "touche_neg",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "snow_neg",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "cruisin",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "cost3b",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "map_neg",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "neg_a6_cpu",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    }
+   ]
+  }
+ ],
+ "earlier_builds": [
+  {
+   "group": "lane A (fourth package source before the #55 window fix)",
+   "dir": "v093_v094_H5A",
+   "runs": [
+    {
+     "name": "t92_random",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "t92_elim8",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "t92_cpuskin",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "t92_league",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "t92_tag",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "t91_draw",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "t91_team",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "t91_series",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "r_elim32",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "g_ice4",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "g_desert4",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "g_chal_win1",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "g_quick_end2",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "g_dock_ice",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "gob_ice4",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    }
+   ]
+  },
+  {
+   "group": "lane B (same)",
+   "dir": "v093_v094_H5",
+   "runs": [
+    {
+     "name": "t93_menus",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "t93_colors",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "t93_colors_orig",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "t93_ach",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "t93_purrfect",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "t93_unfair",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "t93_extreme",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    }
+   ]
+  },
+  {
+   "group": "lane R real deko3d (same)",
+   "dir": "v093_v094_H5R",
+   "runs": [
+    {
+     "name": "R_t93_menus",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "R_t92_elim8",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "R_ice4",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "R_colors",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    }
+   ]
+  },
+  {
+   "group": "lane V (fourth package build)",
+   "dir": "v094_H6",
+   "runs": [
+    {
+     "name": "ach_opts",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "bossa2",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": [
+      36
+     ]
+    },
+    {
+     "name": "fragile",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": [
+      51
+     ]
+    },
+    {
+     "name": "meow",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": [
+      50
+     ]
+    },
+    {
+     "name": "fear",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": [
+      10,
+      53,
+      52
+     ]
+    },
+    {
+     "name": "dynamic",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": [
+      53,
+      52
+     ]
+    },
+    {
+     "name": "spin",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": [
+      11,
+      52
+     ]
+    },
+    {
+     "name": "kbcreate",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "kbrename",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "kbtour",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "boot",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "costume",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": [
+      13,
+      15
+     ]
+    },
+    {
+     "name": "retro",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": [
+      13,
+      15
+     ]
+    },
+    {
+     "name": "retro2",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": [
+      13,
+      15
+     ]
+    },
+    {
+     "name": "relaunch",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "cheatcost",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": [
+      13,
+      15
+     ]
+    },
+    {
+     "name": "league_text",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    }
+   ]
+  },
+  {
+   "group": "profiles (fourth package source before the #55 window fix)",
+   "dir": "v093p_v094_H5",
+   "runs": [
+    {
+     "name": "create1",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "create2",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "create3",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "create4",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "select1",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "select2",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "select3",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "select4",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "rename",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "create1",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "create2",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "create3",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "create4",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "select1",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "select2",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "select3",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "select4",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "rename",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    }
+   ]
+  },
+  {
+   "group": "#55 window (fourth package build)",
+   "dir": "t95b10",
+   "runs": [
+    {
+     "name": "cost4",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": [
+      13,
+      55
+     ]
+    },
+    {
+     "name": "cost3b",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    }
+   ]
+  },
+  {
+   "group": "stage achievements (dev builds)",
+   "dir": "t95sw",
+   "runs": [
+    {
+     "name": "sw_a0",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": [
+      19
+     ]
+    },
+    {
+     "name": "sw_a1",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "sw_a3",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": [
+      22
+     ]
+    },
+    {
+     "name": "sw_a2",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": [
+      21
+     ]
+    },
+    {
+     "name": "sw_a4",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": [
+      23
+     ]
+    },
+    {
+     "name": "sw_a5",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "sw_a6",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": [
+      25
+     ]
+    },
+    {
+     "name": "sw_a7",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": [
+      26
+     ]
+    },
+    {
+     "name": "sw_a9",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": [
+      28
+     ]
+    },
+    {
+     "name": "sw_a8",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": [
+      27
+     ]
+    },
+    {
+     "name": "sw_a0_nohid",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "sw_a11",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": [
+      29
+     ]
+    }
+   ]
+  },
+  {
+   "group": "stage achievements 2",
+   "dir": "t95b2",
+   "runs": [
+    {
+     "name": "sw_a1",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "sw_a5",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "neg_a2_bare",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "neg_a5_first",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "neg_a7_blast",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "neg_a0_item8",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "neg_a4_bare",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": [
+      23
+     ]
+    },
+    {
+     "name": "neg_a11_bare",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "map_pos",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "neg_a6_cpu",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "map_neg",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "cement",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "cruisin",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "crusha",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "snow_pos",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "snow_neg",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "touche_neg",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "touche_pos",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "dynamic_pos",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "chal_tom",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": [
+      41,
+      53
+     ]
+    },
+    {
+     "name": "dynamic2",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": [
+      31
+     ]
+    },
+    {
+     "name": "chal_tom_neg",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": [
+      53
+     ]
+    }
+   ]
+  },
+  {
+   "group": "stage achievements 3",
+   "dir": "t95b4",
+   "runs": [
+    {
+     "name": "meself",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": [
+      38
+     ]
+    },
+    {
+     "name": "hide",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "cost4",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": [
+      13,
+      55
+     ]
+    },
+    {
+     "name": "tortoise",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "cost3",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": [
+      55
+     ]
+    }
+   ]
+  },
+  {
+   "group": "stage achievements 4",
+   "dir": "t95b5",
+   "runs": [
+    {
+     "name": "sw_a1p",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": [
+      20
+     ]
+    },
+    {
+     "name": "sw_a5p",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    }
+   ]
+  },
+  {
+   "group": "stage achievements 5",
+   "dir": "t95b6",
+   "runs": [
+    {
+     "name": "sw_a5p1",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "sw_a5p2",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "sw_a5p3",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    }
+   ]
+  },
+  {
+   "group": "stage achievements 6",
+   "dir": "t95b7",
+   "runs": [
+    {
+     "name": "map_pos",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": [
+      30
+     ]
+    },
+    {
+     "name": "map_neg",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "sw_a4",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": [
+      23
+     ]
+    },
+    {
+     "name": "neg_a4_bare",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    }
+   ]
+  },
+  {
+   "group": "stage achievements 7",
+   "dir": "t95b8",
+   "runs": [
+    {
+     "name": "crusha_long",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    },
+    {
+     "name": "cement_long",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": [
+      37
+     ]
+    }
+   ]
+  },
+  {
+   "group": "stage achievements 8",
+   "dir": "t95b9",
+   "runs": [
+    {
+     "name": "cost3b",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": []
+    }
+   ]
+  },
+  {
+   "group": "stage achievements W1 partial",
+   "dir": "v094_H5_W1",
+   "runs": [
+    {
+     "name": "sw_a0",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": [
+      19
+     ]
+    },
+    {
+     "name": "sw_a1p",
+     "rc": 0,
+     "fatal": 0,
+     "unlocked": [
+      20
+     ]
+    }
+   ]
+  }
+ ],
+ "runs": 77,
+ "failed": 0,
+ "earlier_builds_runs": 116
+}

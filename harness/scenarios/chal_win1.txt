@@ -1,0 +1,54 @@
+# Challenge: win the first match by zeroing CPU health, then follow the result flow.
+connect 1
+at 1100
+press PLUS
+wait 60
+press B
+wait 150
+press B
+wait 90
+press B
+wait 90
+press B
+wait 120
+press B
+wait 120
+press B
+wait 120
+press B
+wait 200
+press B
+wait 200
+press B
+wait 400
+capture f0
+mash 3 300
+dump *15C470C+CAFC:4
+poke *15C470C+CAFC:00000000
+poke *15C470C+13B7C:00000000
+poke *15C470C+1ABFC:00000000
+mash 4 200
+capture k1
+wait 200
+capture k2
+wait 300
+capture k3
+press B
+wait 200
+capture r1
+press B
+wait 200
+capture r2
+press B
+wait 200
+capture r3
+press B
+wait 300
+capture r4
+press B
+wait 300
+capture r5
+press B
+wait 400
+capture r6
+quit

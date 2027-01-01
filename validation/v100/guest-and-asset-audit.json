@@ -1,0 +1,146 @@
+{
+  "original_x86_predicate": {
+    "address": "0x00016ED0",
+    "mode_byte": "0x00184661",
+    "executed_cases": 256,
+    "gameplay_modes": [
+      7
+    ],
+    "emulator": "Unicorn x86; actual owned executable instructions"
+  },
+  "original_idle_timeout": {
+    "executed_address": "0x0002B692",
+    "elapsed_timer_supplied": 1800,
+    "selected_family": 5,
+    "requested_frontend_transition": 22
+  },
+  "original_text_lookup": {
+    "executed_address": "0x0001991F",
+    "table_base": "0x00114C20",
+    "verified_title_attract_lookups": [
+      {
+        "language": 0,
+        "index": 46,
+        "address": "0x001179F2"
+      },
+      {
+        "language": 0,
+        "index": 156,
+        "address": "0x0011E784"
+      },
+      {
+        "language": 1,
+        "index": 46,
+        "address": "0x00125C0F"
+      },
+      {
+        "language": 1,
+        "index": 156,
+        "address": "0x0012C9A1"
+      },
+      {
+        "language": 2,
+        "index": 46,
+        "address": "0x00133E2C"
+      },
+      {
+        "language": 2,
+        "index": 156,
+        "address": "0x0013ABBE"
+      },
+      {
+        "language": 3,
+        "index": 46,
+        "address": "0x00142049"
+      },
+      {
+        "language": 3,
+        "index": 156,
+        "address": "0x00148DDB"
+      },
+      {
+        "language": 4,
+        "index": 46,
+        "address": "0x00150266"
+      },
+      {
+        "language": 4,
+        "index": 156,
+        "address": "0x00156FF8"
+      },
+      {
+        "language": 5,
+        "index": 46,
+        "address": "0x0015E483"
+      },
+      {
+        "language": 5,
+        "index": 156,
+        "address": "0x00165215"
+      }
+    ]
+  },
+  "asset_inventory": {
+    "xmf_texture_containers_scanned": 124,
+    "standalone_button_resources": [
+      {
+        "file": "GFX/SFX/FONT.xmf",
+        "tag": "BUTX",
+        "physical_art": "A",
+        "source_dimensions": [
+          32,
+          32
+        ],
+        "sha256_top_mip": "66136e93dbb4c64cffd8ebbcf3c5f56228eb56995d8d4725f6ed0211d428e25c"
+      },
+      {
+        "file": "GFX/SFX/FONT.xmf",
+        "tag": "BUTT",
+        "physical_art": "Y",
+        "source_dimensions": [
+          32,
+          32
+        ],
+        "sha256_top_mip": "0c2e8e16a00372963a60d97da71f01a99e84884c0762a5d5ad1d6b46f59bea76"
+      },
+      {
+        "file": "GFX/SFX/FONT.xmf",
+        "tag": "BUTS",
+        "physical_art": "X",
+        "source_dimensions": [
+          32,
+          32
+        ],
+        "sha256_top_mip": "9a1be891f3d30ad10f8f0e50cffe5db90d2133bbdf8905298c870060e7ba48ef"
+      },
+      {
+        "file": "GFX/SFX/FONT.xmf",
+        "tag": "BUTC",
+        "physical_art": "B",
+        "source_dimensions": [
+          32,
+          32
+        ],
+        "sha256_top_mip": "fb3f07925c572e1509328ac5a0ccca6d1acec149c30793ac6ecb5d7df61790f8"
+      },
+      {
+        "file": "GFX/SFX/FONT.xmf",
+        "tag": "DPAD",
+        "physical_art": "DPAD",
+        "source_dimensions": [
+          32,
+          32
+        ],
+        "sha256_top_mip": "4a31612b9734fda4a523e797a4f6f115abc526cdaea6e6f9be49af8bbf332c38"
+      }
+    ],
+    "font_art_matches_baseline": true
+  },
+  "other_ports_reviewed": [
+    "NX Controller Integration Guide input-mapping/button-prompts and WOTW/PES18/Street12 references",
+    "Street12-NX app/src/renut_engine/street12_glyphs.cpp",
+    "PES18-NX pes18-nx/app/src/pes18_prompts.cpp and game_menu.cpp"
+  ],
+  "copied_other_port_code": false,
+  "physical_console_tested": false
+}

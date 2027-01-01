@@ -1,0 +1,119 @@
+{
+  "kind": "qemu harness linked with the real deko3d 0.5.0 debug library (all parameter/state checks on)",
+  "harness_elf_sha256": "fa79838f3b4271fae0c7bd057f0991949b31b268a5dd9d75d3bd0d9e40acb880",
+  "runs": [
+    {
+      "rc": "0",
+      "frames": "4419",
+      "secs": "23",
+      "dk": "0",
+      "results": "1",
+      "scenario": "t91_elim8"
+    },
+    {
+      "rc": "0",
+      "frames": "4417",
+      "secs": "21",
+      "dk": "0",
+      "results": "2",
+      "scenario": "t91_team"
+    },
+    {
+      "rc": "0",
+      "frames": "4453",
+      "secs": "22",
+      "dk": "0",
+      "results": "2",
+      "scenario": "t91_tag"
+    },
+    {
+      "rc": "0",
+      "frames": "4331",
+      "secs": "17",
+      "dk": "0",
+      "results": "1",
+      "scenario": "t91_names"
+    },
+    {
+      "rc": "0",
+      "frames": "3534",
+      "secs": "11",
+      "dk": "0",
+      "results": "0",
+      "scenario": "t91_skins"
+    },
+    {
+      "rc": "0",
+      "frames": "2802",
+      "secs": "8",
+      "dk": "0",
+      "results": "1",
+      "scenario": "t91_league"
+    },
+    {
+      "rc": "0",
+      "frames": "4665",
+      "secs": "10",
+      "dk": "0",
+      "results": "0",
+      "scenario": "t91_roster32"
+    },
+    {
+      "rc": "0",
+      "frames": "4086",
+      "secs": "15",
+      "dk": "0",
+      "results": "1",
+      "scenario": "t91_watch"
+    },
+    {
+      "rc": "0",
+      "frames": "2286",
+      "secs": "6",
+      "dk": "0",
+      "results": "0",
+      "scenario": "t91_classic"
+    },
+    {
+      "rc": "0",
+      "frames": "2650",
+      "secs": "11",
+      "dk": "0",
+      "results": "0",
+      "scenario": "r_elim32"
+    },
+    {
+      "rc": "0",
+      "frames": "3411",
+      "secs": "25",
+      "dk": "0",
+      "results": "0",
+      "scenario": "r_ffa"
+    },
+    {
+      "rc": "0",
+      "frames": "1943",
+      "secs": "5",
+      "dk": "0",
+      "results": "0",
+      "scenario": "r_teamplayoff"
+    },
+    {
+      "rc": "0",
+      "frames": "3337",
+      "secs": "14",
+      "dk": "0",
+      "results": "1",
+      "scenario": "r_hotseat"
+    },
+    {
+      "rc": "0",
+      "frames": "4521",
+      "secs": "24",
+      "dk": "0",
+      "scenario": "g_dock_ice"
+    }
+  ],
+  "deko3d_errors_or_warnings": 0,
+  "hardware_verified": false
+}

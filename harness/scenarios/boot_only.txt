@@ -1,0 +1,3 @@
+connect 1
+wait 5
+quit

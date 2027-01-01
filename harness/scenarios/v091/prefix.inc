@@ -1,0 +1,21 @@
+# v0.91 Elimination, 8 fighters (1 human + 7 CPU, default), fight one match to time-up, continue.
+connect 1
+at 1100
+press PLUS
+wait 60
+press B
+wait 150
+press B
+wait 90
+press B
+wait 90
+poke 16A245:01010101010101010101010101
+poke 16A23A:0101010101010101010101
+wait 2
+press DOWN
+wait 30
+press DOWN
+wait 30
+press B
+wait 90
+capture mode

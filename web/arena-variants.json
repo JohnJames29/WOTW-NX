@@ -1,0 +1,84 @@
+{
+  "profile": "Xbox retail USA, local disc image; identified by content, not asserted as a new retail revision",
+  "normalization": "Copy Kitchen WPH2 into each arena as MEAT; require canonical output digest",
+  "files": [
+    {
+      "path": "GFX/BANQUET/OBJECTS.xmf",
+      "bytes": 651080,
+      "sha256": "6b265e7699f80ba85e53c7727f94c155c5da49dbda088c4226999a2fea3a54a7",
+      "canonical_sha256": "8472df5f72fd26d89edb5b509b73ba8b2bfe940ea6789c09eccb6d5b66d57549"
+    },
+    {
+      "path": "GFX/BOXING/OBJECTS.xmf",
+      "bytes": 47358,
+      "sha256": "aa0a4d614f83d354c839712efc9a7c414a1cf85b9f2b60834c84d8eecc0d9baa",
+      "canonical_sha256": "ca2ade1ab523ea313a2779b8b82f7b282906b5e2919ccefa27181a3857bbf8f3"
+    },
+    {
+      "path": "GFX/BUILDING/OBJECTS.xmf",
+      "bytes": 299632,
+      "sha256": "a057eefa8296c44d99a1eefe3e4647d2ea2f8c9c07386ce770738cb20c06a481",
+      "canonical_sha256": "64cd77848033c96b0386a0f3e4fcfe72929819e9a060f543a6f6620d685bb3f5"
+    },
+    {
+      "path": "GFX/CABIN/OBJECTS.xmf",
+      "bytes": 473540,
+      "sha256": "bf7937a6d760af89b8675178f680d0d074568b00205cd36ab138159166a4df4f",
+      "canonical_sha256": "e0b407872b0b02a7a7808626d3c60c47a3cb19d7be991c5d20080486497e8a69"
+    },
+    {
+      "path": "GFX/HAUNTED/OBJECTS.xmf",
+      "bytes": 801542,
+      "sha256": "2468512e3b2e9ef83fd105279a11dbe1e52876c352ae288d96982813e8ea376d",
+      "canonical_sha256": "a97c6510b71661e4b5207586e63019891a76fff55f2fe63631a7564c46b63a9b"
+    },
+    {
+      "path": "GFX/HELL/OBJECTS.xmf",
+      "bytes": 111200,
+      "sha256": "26ab273aaef47e8f20231b18da54bfa937f9c41750942aea8f626ff6d2075c03",
+      "canonical_sha256": "4251cee690fc97a78c53b1427cd252e7faff22173173c685f68860bb86213fd2"
+    },
+    {
+      "path": "GFX/ISLAND/OBJECTS.xmf",
+      "bytes": 702282,
+      "sha256": "b2a178d76cb818fa8a7c23e562212a4fcce525b93b585a21150c4db95d119515",
+      "canonical_sha256": "402a575ca08d637d7d6ee3f12a2f2c25295f3439527010de669b6c73b57f8c76"
+    },
+    {
+      "path": "GFX/KITCHEN/OBJECTS.xmf",
+      "bytes": 786362,
+      "sha256": "94eb45eefd416edc9391ebfa7c9def872cf0ea93108f79f856e95de7bee6a1a9",
+      "canonical_sha256": "49b341d685c51d29ca627343ccc30fa042a51e27ec8657eea3fbb6626ddadc96"
+    },
+    {
+      "path": "GFX/LAB/OBJECTS.xmf",
+      "bytes": 427464,
+      "sha256": "99f7d56c392e90dae17e551e443447817029cf1555645cb8b8d76deac5796f6b",
+      "canonical_sha256": "46d04093bf70069654559d90ef927c44761a45fa92c760b4a1e6141055d671f4"
+    },
+    {
+      "path": "GFX/MARKET/OBJECTS.xmf",
+      "bytes": 347128,
+      "sha256": "89b7f1ed1c4f050b662a4cd9e71053751ebb0c4cfc2dca2e3706cd8fb6dd7231",
+      "canonical_sha256": "e6b4bcc7b53baf4346724725e02353bc00ce1d86fb4069601b60e02a35f31610"
+    },
+    {
+      "path": "GFX/SCRAP/WEAPONS.xmf",
+      "bytes": 612400,
+      "sha256": "3e5ee85f8f6ea04c8919f8bb4875d5a010bcdaf6e4e87e43aba6bfcfd0a83146",
+      "canonical_sha256": "afad133dd42de59417bcb75f15043b3b8488c7286c994f9dacf8330d51b413e8"
+    },
+    {
+      "path": "GFX/SHIP/OBJECTS.xmf",
+      "bytes": 508130,
+      "sha256": "da6e02c477ec42701cf6988dddb8a4d593b614347032fc194bbee5e31d579294",
+      "canonical_sha256": "f483a2031bbdd3e7f4a5ef9a68577609fcaa848bb89420c241c62a4b90861b02"
+    },
+    {
+      "path": "GFX/WILDWEST/OBJECTS.xmf",
+      "bytes": 441164,
+      "sha256": "7c4b97b2b8b08f893be8cb082d2eac53d07a30d0730c1d8bf457e1eb3cb3352c",
+      "canonical_sha256": "246c601a9e39c1a10200592a3b814faf34fd88cbb4ae6b2a6cabc10a6ce26225"
+    }
+  ]
+}

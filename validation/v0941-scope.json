@@ -1,0 +1,59 @@
+{
+ "base": {
+  "version": "0.94.0",
+  "nro_sha256": "e665132afd905aa83a26b65c532d9c89635c714659eb94839988719275f5494d"
+ },
+ "candidate": {
+  "version": "0.94.1",
+  "nro_sha256": "c1a5834b860b81e446cf0e07238ba1e0160130bd42f721d03c686456a3176a9f"
+ },
+ "objects": 78,
+ "byte_identical_objects": 76,
+ "differing_objects": [
+  "main.o",
+  "saltynx_overlay.o"
+ ],
+ "main_o_differing_sections": [
+  ".rodata.main.str1.8"
+ ],
+ "main_o_note": "only the log banner string (00 process started [WOTW-NX 0.94.1 SaltyNX start-up audio fix]); all code sections identical",
+ "saltynx_overlay_o": "the fix",
+ "harness_smoke_harnessQF3": {
+  "boot": {
+   "v0940_run": "v094_ff/boot",
+   "frames": 414,
+   "frame_hashes_identical_to_v0940": true,
+   "saltynx": [
+    "[saltynx] not installed page=0 block=0 reused=0 rc=0000F201 api=NVN"
+   ],
+   "audout_init_failed": false,
+   "round_won": []
+  },
+  "ffa": {
+   "v0940_run": "v094_ff_F/ff_ffa",
+   "frames": 5592,
+   "frame_hashes_identical_to_v0940": true,
+   "saltynx": [
+    "[saltynx] not installed page=0 block=0 reused=0 rc=0000F201 api=NVN"
+   ],
+   "audout_init_failed": false,
+   "round_won": [
+    "round won team=1"
+   ]
+  },
+  "watch": {
+   "v0940_run": "v094_ff_F/ff_watch",
+   "frames": 5271,
+   "frame_hashes_identical_to_v0940": true,
+   "saltynx": [
+    "[saltynx] not installed page=0 block=0 reused=0 rc=0000F201 api=NVN"
+   ],
+   "audout_init_failed": false,
+   "round_won": [
+    "round won team=1"
+   ]
+  }
+ },
+ "harness_note": "SaltyNX is absent in the harness (port not found), so the start-up path is the not-installed one; images per frame identical to v0.94.0.",
+ "hardware_verified": false
+}

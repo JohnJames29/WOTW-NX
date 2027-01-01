@@ -1,0 +1,12 @@
+connect 1
+at 1100
+press PLUS
+wait 60
+press B
+wait 150
+press B
+wait 90
+wait 26
+poke 16A245:01010101010101010101010101
+poke 16A23A:0101010101010101010101
+wait 2

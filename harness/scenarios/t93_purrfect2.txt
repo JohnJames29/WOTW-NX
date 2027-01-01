@@ -1,0 +1,155 @@
+connect 1
+at 1100
+press PLUS
+wait 60
+press B
+wait 150
+press B
+wait 90
+wait 26
+poke 16A245:01010101010101010101010101
+poke 16A23A:0101010101010101010101
+wait 2
+press DOWN
+wait 30
+press DOWN
+wait 30
+press B
+wait 60
+wait 1
+capture mode
+press B
+wait 60
+wait 1
+capture hub
+press R
+wait 20
+wait 1
+capture v1
+press R
+wait 20
+wait 1
+capture v2
+press R
+wait 20
+wait 1
+capture v3
+press R
+wait 20
+wait 1
+capture v4
+press R
+wait 20
+wait 1
+capture v5
+press R
+wait 20
+wait 1
+capture v0
+press X
+wait 20
+wait 1
+capture menu
+press A
+wait 20
+press B
+wait 30
+wait 1
+capture intro
+press B
+wait 300
+capture pf_start
+mash 100 20
+mash 101 20
+mash 102 20
+mash 103 20
+mash 104 20
+mash 105 20
+mash 106 20
+mash 107 20
+mash 108 20
+mash 109 20
+mash 110 20
+mash 111 20
+mash 112 20
+mash 113 20
+mash 114 20
+mash 115 20
+mash 116 20
+mash 117 20
+mash 118 20
+mash 119 20
+mash 120 20
+mash 121 20
+mash 122 20
+mash 123 20
+mash 124 20
+mash 125 20
+mash 126 20
+mash 127 20
+mash 128 20
+mash 129 20
+mash 130 20
+mash 131 20
+mash 132 20
+mash 133 20
+mash 134 20
+mash 135 20
+mash 136 20
+mash 137 20
+mash 138 20
+mash 139 20
+mash 140 20
+mash 141 20
+mash 142 20
+mash 143 20
+mash 144 20
+mash 145 20
+mash 146 20
+mash 147 20
+mash 148 20
+mash 149 20
+mash 150 20
+mash 151 20
+mash 152 20
+mash 153 20
+mash 154 20
+mash 155 20
+mash 156 20
+mash 157 20
+mash 158 20
+mash 159 20
+mash 160 20
+mash 161 20
+mash 162 20
+mash 163 20
+mash 164 20
+mash 165 20
+mash 166 20
+mash 167 20
+mash 168 20
+mash 169 20
+mash 170 20
+mash 171 20
+mash 172 20
+mash 173 20
+mash 174 20
+mash 175 20
+mash 176 20
+mash 177 20
+mash 178 20
+mash 179 20
+mash 180 20
+mash 181 20
+mash 182 20
+mash 183 20
+mash 184 20
+mash 185 20
+mash 186 20
+mash 187 20
+mash 188 20
+mash 189 20
+capture pf_end
+wait 400
+capture pf_after
+quit

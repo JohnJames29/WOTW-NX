@@ -1,0 +1,95 @@
+{
+  "file": "Setup-WOTW.exe",
+  "bytes": 10437632,
+  "sha256": "aff4225498442b95ce0a3175fc6ae0e005f8bc3b71cdf3b426858ad516b31e5c",
+  "version": "0.94.1",
+  "build": {
+    "file": "Setup-WOTW.exe",
+    "bytes": 10437632,
+    "sha256": "aff4225498442b95ce0a3175fc6ae0e005f8bc3b71cdf3b426858ad516b31e5c",
+    "windows_x64": true,
+    "python_runtime_required": false,
+    "prompt_artwork_embedded": true,
+    "retail_game_files_embedded": false,
+    "homebrew_runtime_embedded": true,
+    "homebrew_runtime_sha256": "496e25b278a4ca1625ac604c4851b2212b92e2dfe259a00cd1f4ebbd8b81287d",
+    "settings_and_instructions_embedded": true,
+    "required_game_asset_files": 453,
+    "game_runtime_rebuilt": false,
+    "version": "0.94.1",
+    "homebrew_runtime_layout": "ps2 (mapped to Switch controls on install when chosen)",
+    "source_runtime_sha256": "c1a5834b860b81e446cf0e07238ba1e0160130bd42f721d03c686456a3176a9f",
+    "compiler": "clang version 19.1.4 (https://github.com/llvm/llvm-project.git aadaa00de76ed0c4987b97450dd638f63a385bed)"
+  },
+  "reproducible_build": true,
+  "executed_under": "Wine 10 (wine64) on Linux with an Xvfb display",
+  "native_windows_tested": false,
+  "cli_suite": {
+    "passed": true,
+    "setup_invocations": 19,
+    "windows_executable_launched": true,
+    "native_windows_machine_tested": false,
+    "dll_imports": [
+      "bcrypt.dll",
+      "COMCTL32.dll",
+      "SHELL32.dll",
+      "ole32.dll",
+      "api-ms-win-crt-private-l1-1-0.dll",
+      "api-ms-win-crt-runtime-l1-1-0.dll",
+      "api-ms-win-crt-stdio-l1-1-0.dll",
+      "api-ms-win-crt-string-l1-1-0.dll",
+      "api-ms-win-crt-environment-l1-1-0.dll",
+      "api-ms-win-crt-heap-l1-1-0.dll",
+      "GDI32.dll",
+      "USER32.dll",
+      "KERNEL32.dll",
+      "api-ms-win-crt-convert-l1-1-0.dll",
+      "api-ms-win-crt-locale-l1-1-0.dll",
+      "api-ms-win-crt-time-l1-1-0.dll",
+      "api-ms-win-crt-multibyte-l1-1-0.dll",
+      "api-ms-win-crt-math-l1-1-0.dll"
+    ]
+  },
+  "gui_matrix": {
+    "ps2": {
+      "title": "Setup complete",
+      "message": "Switch folder is ready.\n\nC:/out_ps2/switch/wotw_nx\n\nIf you chose a PC folder, copy its switch folder to the SD card root.\nLaunch the game with full memory (title override).\n\nB selects; A goes back; + is Start.",
+      "progress": 100,
+      "export_ok": false,
+      "window_closed": true
+    },
+    "switch": {
+      "title": "Setup complete",
+      "message": "Switch folder is ready.\n\nC:/out_switch/switch/wotw_nx\n\nIf you chose a PC folder, copy its switch folder to the SD card root.\nLaunch the game with full memory (title override).\n\nA selects; B goes back; + is Start.",
+      "progress": 100,
+      "export_ok": false,
+      "window_closed": true
+    },
+    "upgrade": {
+      "title": "Setup complete",
+      "message": "Switch folder is ready.\n\nC:/out_upgrade/switch/wotw_nx\n\nIf you chose a PC folder, copy its switch folder to the SD card root.\nLaunch the game with full memory (title override).\n\nA selects; B goes back; + is Start.",
+      "progress": 100,
+      "export_ok": false,
+      "window_closed": true
+    },
+    "bad": {
+      "title": "Setup failed",
+      "message": "default.xbe is absent. Select the extracted game's root folder, one level above GFX (or game/), and ensure the Xbox executable was extracted.",
+      "progress": 0,
+      "export_ok": true,
+      "window_closed": true
+    }
+  },
+  "gui_outputs": {
+    "switch_code_equals_build": true,
+    "ps2_code_equals_mapped_build": true,
+    "upgrade_runtime_is_v0941_switch": true,
+    "files_in_switch_folder": 461,
+    "failure_left_output_empty": true,
+    "diagnostics_contain_paths_or_user_names": false,
+    "ps2_runtime_code_sha256": "605beeda5803e0af53317a0e3904cef718adcee5191c00bb45df5c9ffaba646d",
+    "switch_runtime_code_sha256": "e2b7be7f178aba3c2beb788c3c10d0021be5a0ca77be6da6bcc2aaf32a81392d",
+    "upgrade_from_v0940_preserved_profiles_saves_and_wotw_ini": true
+  },
+  "note": "Wine is not Windows: window layout, fonts and message boxes are Wine renderings. Not run on a Windows PC."
+}

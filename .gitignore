@@ -1,0 +1,31 @@
+# User-supplied game images, assets, original backups and saves.
+game/
+baseline/
+recovery/
+.wotw-originals/
+_SAVES/
+*.xbe
+*.iso
+*.xmf
+*.xad
+*.xbh
+*.xbd
+# Game-specific source is generated locally from the user's executable.
+source/engine/native/generated_regions.inc
+source/engine/native/manifest.json
+# Generated builds, local packages and Python caches.
+build/
+dist/
+*.nro
+# Only the verified public runtime payload belongs in the static web installer.
+!web/payload/wotw_nx.nro
+*.nacp
+*.elf
+*.exe
+*.o
+*.d
+*.map
+*.zip
+__pycache__/
+.build-temp/
+.DS_Store

@@ -1,0 +1,93 @@
+{
+  "kind": "qemu harness linked with the real deko3d DEBUG library (all parameter/state checks on, no rendering)",
+  "harness_elf_sha256": "1601151c067e83bb084b73ce930b8825b5c895d2ec2a05601976f5bdba560a93",
+  "runs": [
+    {
+      "rc": "0",
+      "frames": "4924",
+      "secs": "11",
+      "dkErrors": "0",
+      "results": "0",
+      "launches": "0",
+      "warnings": "0",
+      "pass": "1",
+      "crash": "",
+      "scenario": "t92_menus"
+    },
+    {
+      "rc": "0",
+      "frames": "4441",
+      "secs": "21",
+      "dkErrors": "0",
+      "results": "1",
+      "launches": "1",
+      "warnings": "0",
+      "pass": "1",
+      "crash": "",
+      "scenario": "t92_elim8"
+    },
+    {
+      "rc": "0",
+      "frames": "3428",
+      "secs": "11",
+      "dkErrors": "0",
+      "results": "0",
+      "launches": "1",
+      "warnings": "0",
+      "pass": "1",
+      "crash": "",
+      "scenario": "t92_cpuskin"
+    },
+    {
+      "rc": "0",
+      "frames": "2984",
+      "secs": "7",
+      "dkErrors": "0",
+      "results": "10",
+      "launches": "0",
+      "warnings": "0",
+      "pass": "1",
+      "crash": "",
+      "scenario": "t92_league"
+    },
+    {
+      "rc": "0",
+      "frames": "4473",
+      "secs": "20",
+      "dkErrors": "0",
+      "results": "2",
+      "launches": "1",
+      "warnings": "0",
+      "pass": "1",
+      "crash": "",
+      "scenario": "t92_tag"
+    },
+    {
+      "rc": "0",
+      "frames": "5102",
+      "secs": "54",
+      "dkErrors": "0",
+      "results": "0",
+      "launches": "0",
+      "warnings": "0",
+      "pass": "1",
+      "crash": "",
+      "scenario": "g_ice4"
+    },
+    {
+      "rc": "0",
+      "frames": "4521",
+      "secs": "28",
+      "dkErrors": "0",
+      "results": "0",
+      "launches": "0",
+      "warnings": "0",
+      "pass": "1",
+      "crash": "",
+      "scenario": "g_dock_ice"
+    }
+  ],
+  "deko3d_errors_or_warnings": 0,
+  "all_passed": true,
+  "hardware_verified": false
+}

@@ -1,0 +1,33 @@
+{
+  "executable_sha256": "4c137d89c3fa58cf3a962fa4a364d22f8e703166fcf0f2aa1a6153aecce3e758",
+  "runtime_table_entries": 18,
+  "payload_sha256": {
+    "runtime.nro": "6b79dc5e1af2953c35e467f2f71d90f86639da3083dda9a3ff21b1f49a6718d1",
+    "wotw.ini": "4f4c36fc7deec0d9049899bd8e077072b4869bc2b95f8edc29f593c4be0761b7",
+    "INSTALL.md": "7036058419b4e8854da76ec1b6a82fd84a5c0b74ac77ee355380a1e160860ef3"
+  },
+  "cases": [
+    {
+      "case": "fresh install ps2",
+      "passed": true,
+      "detail": "outcome=installed code=success conversions=0"
+    },
+    {
+      "case": "fresh install switch",
+      "passed": true,
+      "detail": "outcome=installed code=success conversions=0"
+    },
+    {
+      "case": "upgrade v0.91 install (switch)",
+      "passed": true,
+      "detail": "runtime 0.92.0 switch; wotw.ini, _PROFILES and _SAVES kept"
+    },
+    {
+      "case": "verify-only run",
+      "passed": true,
+      "detail": "outcome=verified_only code=success conversions=0"
+    }
+  ],
+  "passed": true,
+  "note": "installer core compiled for Linux with the executable's own runtime table and payload; the Windows GUI program was not executed"
+}

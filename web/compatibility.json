@@ -1,0 +1,247 @@
+{
+  "base": 65536,
+  "entry": 2835026210,
+  "thunk": 1533255862,
+  "sections": [
+    {
+      "flags": 22,
+      "va": 69632,
+      "virtual": 542620,
+      "offset": 4096,
+      "length": 542620,
+      "sha256": "4126dc89f4c1caea1d87d4ef2d98223ade6605b416c52a87fe37563a178ea322"
+    },
+    {
+      "flags": 7,
+      "va": 612352,
+      "virtual": 79688,
+      "offset": 548864,
+      "length": 65156,
+      "sha256": "75b798bd797fe3cf0add46c2e0ac0895910cb6a4ed0542fb89dbb2d981711ed1"
+    },
+    {
+      "flags": 7,
+      "va": 692096,
+      "virtual": 3048,
+      "offset": 614400,
+      "length": 3048,
+      "sha256": "67835e1fdade7fa244878883b90e99c7b22515c14769b6dbd614ed985580e8df"
+    },
+    {
+      "flags": 7,
+      "va": 695168,
+      "virtual": 125220,
+      "offset": 618496,
+      "length": 124604,
+      "sha256": "6662f96453f539ba0593cab83700f9074090f7d5f4edc7bb99d38d20b18021d8"
+    },
+    {
+      "flags": 7,
+      "va": 820480,
+      "virtual": 128948,
+      "offset": 745472,
+      "length": 128932,
+      "sha256": "832e4ed656bc08bcbff46e9a0e306bd4591bbe657c7c420beac590ea9b588d0e"
+    },
+    {
+      "flags": 7,
+      "va": 949504,
+      "virtual": 25232,
+      "offset": 876544,
+      "length": 25232,
+      "sha256": "ece1012d67d301afe9f49b4a9785a95e8221c100a0adf1707efc12cf94333e1e"
+    },
+    {
+      "flags": 22,
+      "va": 974848,
+      "virtual": 30456,
+      "offset": 905216,
+      "length": 30440,
+      "sha256": "c0f0c428c3331d196fd69dec64a09333662c7373193ec899ebc60ff24e2e0513"
+    },
+    {
+      "flags": 7,
+      "va": 1005312,
+      "virtual": 22399612,
+      "offset": 937984,
+      "length": 581144,
+      "sha256": "73a2121f2f15fddd38b2044ebfd4c75045289c9c37cac9de07281bc09c9da1b4"
+    },
+    {
+      "flags": 38,
+      "va": 23404928,
+      "virtual": 29056,
+      "offset": 1519616,
+      "length": 29036,
+      "sha256": "f0a884e7a36c81d3f6e5254ea998ced15c326d5212f2dbc341c1afb3817c780d"
+    },
+    {
+      "flags": 56,
+      "va": 23433984,
+      "virtual": 10240,
+      "offset": 1552384,
+      "length": 10240,
+      "sha256": "22a974657854c1511679cd026c4dcf28262208f371d914a7ac9ba0ccbf2db537"
+    },
+    {
+      "flags": 56,
+      "va": 23444224,
+      "virtual": 4096,
+      "offset": 1564672,
+      "length": 4096,
+      "sha256": "d1af95005a8efe031dafa967279f3759ae1a9137a7a4bb1cb9469d8b75e8f763"
+    },
+    {
+      "flags": 56,
+      "va": 23448320,
+      "virtual": 1456,
+      "offset": 1568768,
+      "length": 1456,
+      "sha256": "8adfcb4a606a4fb1e00b09230d9a00e66c902f6802ae2340d5d8889e37bec7fc"
+    }
+  ],
+  "text": {
+    "table": 1078002,
+    "stride": 255,
+    "records": 227,
+    "languages": 6,
+    "plusRecords": [
+      0,
+      110,
+      132,
+      144,
+      175,
+      180
+    ],
+    "titleTokens": [
+      [
+        0,
+        0,
+        6
+      ],
+      [
+        0,
+        110,
+        6
+      ],
+      [
+        1,
+        0,
+        22
+      ],
+      [
+        1,
+        110,
+        22
+      ],
+      [
+        2,
+        0,
+        0
+      ],
+      [
+        2,
+        110,
+        0
+      ],
+      [
+        3,
+        0,
+        15
+      ],
+      [
+        3,
+        110,
+        15
+      ],
+      [
+        4,
+        0,
+        6
+      ],
+      [
+        4,
+        110,
+        6
+      ],
+      [
+        5,
+        0,
+        8
+      ],
+      [
+        5,
+        110,
+        8
+      ]
+    ],
+    "platformRules": [
+      [
+        0,
+        -1,
+        "Xbox hard disk",
+        "Nintendo Switch SD card"
+      ],
+      [
+        0,
+        -1,
+        "Please don't turn\noff your Xbox console.",
+        "Please don't\nturn off your Nintendo Switch."
+      ],
+      [
+        1,
+        -1,
+        "le disque dur de la Xbox",
+        "la carte SD Nintendo Switch"
+      ],
+      [
+        3,
+        -1,
+        "el disco de memoria de la Xbox",
+        "la tarjeta SD Nintendo Switch"
+      ],
+      [
+        4,
+        162,
+        "disco rigido Xbox",
+        "scheda SD Nintendo Switch"
+      ],
+      [
+        4,
+        163,
+        "disco Xbox",
+        "scheda SD Nintendo Switch"
+      ],
+      [
+        5,
+        -1,
+        "vaste schijf\nvan de Xbox",
+        "SD-kaart\nvan de Nintendo Switch"
+      ]
+    ]
+  },
+  "namePatches": [
+    {
+      "offset": 907332,
+      "original": "BUTC",
+      "legacy": "BUTX"
+    },
+    {
+      "offset": 907340,
+      "original": "BUTS",
+      "legacy": "BUTT"
+    },
+    {
+      "offset": 907348,
+      "original": "BUTX",
+      "legacy": "BUTC"
+    },
+    {
+      "offset": 907356,
+      "original": "BUTT",
+      "legacy": "BUTS"
+    }
+  ],
+  "preparedSha": "8ac9ed6fc49de9ad00f26500caa56a4e0d8e7767035496b70ac8749fc73f1a2c",
+  "description": "Verified loaded Xbox sections/layout; unused header metadata may differ. Different loaded code/data requires port validation."
+}

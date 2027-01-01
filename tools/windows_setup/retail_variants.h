@@ -1,0 +1,18 @@
+// Generated retail input metadata; no game bytes.
+#pragma once
+struct RetailVariant { const char *path; unsigned long long bytes; const char *sha256; };
+inline constexpr RetailVariant RETAIL_VARIANTS[] = {
+    {"GFX/BANQUET/OBJECTS.xmf", 651080, "6b265e7699f80ba85e53c7727f94c155c5da49dbda088c4226999a2fea3a54a7"},
+    {"GFX/BOXING/OBJECTS.xmf", 47358, "aa0a4d614f83d354c839712efc9a7c414a1cf85b9f2b60834c84d8eecc0d9baa"},
+    {"GFX/BUILDING/OBJECTS.xmf", 299632, "a057eefa8296c44d99a1eefe3e4647d2ea2f8c9c07386ce770738cb20c06a481"},
+    {"GFX/CABIN/OBJECTS.xmf", 473540, "bf7937a6d760af89b8675178f680d0d074568b00205cd36ab138159166a4df4f"},
+    {"GFX/HAUNTED/OBJECTS.xmf", 801542, "2468512e3b2e9ef83fd105279a11dbe1e52876c352ae288d96982813e8ea376d"},
+    {"GFX/HELL/OBJECTS.xmf", 111200, "26ab273aaef47e8f20231b18da54bfa937f9c41750942aea8f626ff6d2075c03"},
+    {"GFX/ISLAND/OBJECTS.xmf", 702282, "b2a178d76cb818fa8a7c23e562212a4fcce525b93b585a21150c4db95d119515"},
+    {"GFX/KITCHEN/OBJECTS.xmf", 786362, "94eb45eefd416edc9391ebfa7c9def872cf0ea93108f79f856e95de7bee6a1a9"},
+    {"GFX/LAB/OBJECTS.xmf", 427464, "99f7d56c392e90dae17e551e443447817029cf1555645cb8b8d76deac5796f6b"},
+    {"GFX/MARKET/OBJECTS.xmf", 347128, "89b7f1ed1c4f050b662a4cd9e71053751ebb0c4cfc2dca2e3706cd8fb6dd7231"},
+    {"GFX/SCRAP/WEAPONS.xmf", 612400, "3e5ee85f8f6ea04c8919f8bb4875d5a010bcdaf6e4e87e43aba6bfcfd0a83146"},
+    {"GFX/SHIP/OBJECTS.xmf", 508130, "da6e02c477ec42701cf6988dddb8a4d593b614347032fc194bbee5e31d579294"},
+    {"GFX/WILDWEST/OBJECTS.xmf", 441164, "7c4b97b2b8b08f893be8cb082d2eac53d07a30d0730c1d8bf457e1eb3cb3352c"}
+};

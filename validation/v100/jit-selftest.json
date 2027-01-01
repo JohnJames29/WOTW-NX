@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "cases": 91168,
+  "mismatches": 0,
+  "execution": "Actual ARM64 ELF and emitted ARM64 code in Unicorn; JIT memory/cache maintenance, single-thread C++ initialization and console I/O stubbed. No Horizon, GPU or game emulation.",
+  "host_seconds": 18.287971399724483,
+  "switch_performance_measured": false
+}

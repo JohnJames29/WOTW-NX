@@ -1,0 +1,47 @@
+# v0.93: select existing profile 1 (all four exist), then Quick Game
+connect 1
+at 1100
+press PLUS
+wait 60
+press B
+wait 150
+press B
+wait 90
+poke 16A245:01010101010101010101010101
+poke 16A23A:0101010101010101010101
+wait 2
+press DOWN
+wait 30
+press B
+wait 120
+press PLUS
+wait 120
+press RIGHT
+wait 20
+press RIGHT
+wait 20
+press RIGHT
+wait 20
+press RIGHT
+wait 20
+press RIGHT
+wait 20
+press RIGHT
+wait 20
+press RIGHT
+wait 40
+capture arena
+press B
+wait 200
+press B
+wait 60
+press B
+wait 60
+press B
+wait 60
+press B
+capture fight0
+mash 7 300
+wait 120
+capture fight1
+quit

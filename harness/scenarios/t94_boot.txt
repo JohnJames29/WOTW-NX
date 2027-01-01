@@ -1,0 +1,16 @@
+connect 1
+wait 1
+capture n001
+wait 4
+capture n005
+wait 10
+capture n015
+wait 30
+capture n045
+wait 60
+capture n105
+wait 100
+capture n205
+wait 200
+capture n405
+quit

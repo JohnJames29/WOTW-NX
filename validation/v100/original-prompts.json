@@ -1,0 +1,61 @@
+{
+  "style_preserved": true,
+  "fit_tool_sha256": "d70caa147d2425b3f091ab94b16a6079b25751150d52c18eae56019a352480a2",
+  "prompts": [
+    {
+      "button": "A",
+      "artwork": "existing WOTW-NX, byte-identical",
+      "dds_sha256": "7fd436f00c100db360fa1c88140f20e5203b38e998574a96ed8278b5f2e34bee",
+      "mips": [
+        32,
+        16,
+        8
+      ],
+      "fit_tool_output": "original canvas 32x32 visible box (2, 2, 31, 31) weight 0.74\nreplacement canvas 32x32 visible box (2, 2, 31, 31) weight 0.74"
+    },
+    {
+      "button": "B",
+      "artwork": "existing WOTW-NX, byte-identical",
+      "dds_sha256": "c490983d0488f76794b11d9f890027c183259bbf1084af39d40ffb580d41a3fe",
+      "mips": [
+        32,
+        16,
+        8
+      ],
+      "fit_tool_output": "original canvas 32x32 visible box (2, 2, 31, 31) weight 0.74\nreplacement canvas 32x32 visible box (2, 2, 31, 31) weight 0.74"
+    },
+    {
+      "button": "X",
+      "artwork": "existing WOTW-NX, byte-identical",
+      "dds_sha256": "8049be42bd06476579b51be48edffbb5175bfe0cfd7246735d535c0a1a991da5",
+      "mips": [
+        32,
+        16,
+        8
+      ],
+      "fit_tool_output": "original canvas 32x32 visible box (2, 2, 31, 31) weight 0.74\nreplacement canvas 32x32 visible box (2, 2, 31, 31) weight 0.74"
+    },
+    {
+      "button": "Y",
+      "artwork": "existing WOTW-NX, byte-identical",
+      "dds_sha256": "bc1b1c93f11ca8aeccb67620c6f4fd08432cc58164ae7766a3d782aa0b807227",
+      "mips": [
+        32,
+        16,
+        8
+      ],
+      "fit_tool_output": "original canvas 32x32 visible box (2, 2, 31, 31) weight 0.74\nreplacement canvas 32x32 visible box (2, 2, 31, 31) weight 0.74"
+    },
+    {
+      "button": "DPAD",
+      "artwork": "existing WOTW-NX, byte-identical",
+      "dds_sha256": "c380a3275c0f8ad2b5ce3781d6ba017a92f8f7d28aa04716a5e9d9d6089cb6a4",
+      "mips": [
+        32,
+        16,
+        8
+      ],
+      "fit_tool_output": "original canvas 32x32 visible box (2, 2, 30, 30) weight 0.61\nreplacement canvas 32x32 visible box (2, 2, 30, 30) weight 0.61"
+    }
+  ]
+}

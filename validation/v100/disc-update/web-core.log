@@ -1,0 +1,15 @@
+✔ reject extraction paths, preserve ordinary names (1.4772ms)
+✔ XBD embedded geometry plus declared animation sections; XAD versions; optional source-control metadata (2.5631ms)
+✔ find game root without an arbitrary selected-folder name (0.6097ms)
+✔ ISO/XISO by content; check file extents and cycles (21.1334ms)
+✔ validate XMF lengths, version and section signatures without a checksum whitelist (2.3215ms)
+✔ Barnyard chunked CRC and ZIP round trip headers (0.5968ms)
+✔ missing-name aliases require exact content; ordinary resources are not hash-whitelisted (9.158ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 149.216

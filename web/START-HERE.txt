@@ -1,0 +1,26 @@
+WOTW-NX v1.0.0 — web installer
+
+Online: https://johnjames29.github.io/WOTW-NX/
+The online installer requires no Python. It processes game files in your browser.
+
+For this offline copy, run: python serve.py
+Windows may use: py -3 serve.py
+macOS/Linux may use: python3 serve.py
+The browser opens a local-only page. Do not open index.html directly as a file.
+A standard static HTTP server also works. Python is only one way to serve this
+offline copy; it is not required by the hosted installer.
+
+Fresh install: select your compatible extracted Xbox folder or ISO/XISO.
+Update: select the existing WOTW-NX folder to preserve/migrate its user files,
+or an original extracted Xbox folder or ISO/XISO for an in-place update.
+An update from original Xbox files omits settings, saves and profiles: merge it
+over the existing switch/wotw_nx folder. Do not delete that folder first.
+A disc cannot migrate or back up Switch saves from a differently named folder;
+select that existing installation instead. Back up the complete installation.
+
+Create SD-card ZIP, extract it and copy its switch folder to the SD-card root.
+One official control scheme: A/B menus, original positional gameplay controls.
+Your originals are read-only. Files are never uploaded.
+
+The Switch application is always switch/wotw_nx/wotw_nx.nro.
+Read the included installation/rollback instructions before updating.

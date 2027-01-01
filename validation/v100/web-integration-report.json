@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "inventoryFiles": 453,
+  "requiredGameFiles": 404,
+  "assetsByteIdenticalToActualEXE": 453,
+  "intendedAssetChanges": [],
+  "xbeSha256": "8ac9ed6fc49de9ad00f26500caa56a4e0d8e7767035496b70ac8749fc73f1a2c",
+  "fontSha256": "e0fe9ff4aed21a26cd37c32c9b0657b82b74aa190ca02057f4fe1bdf3c97606e",
+  "runtimeSha256": "6d5d6185fdd3465648c01f80c08d7f89ccca967af97d57814e7bad861657ac79",
+  "retainedUpdateRecords": 6,
+  "discUpdateAssetsMatchFresh": true,
+  "discUpdateExcludesUserFiles": true,
+  "discUpdateOverlayPreservesRecords": 6,
+  "backupExecutableRootSelection": true,
+  "oneUnifiedNro": true,
+  "actualLegacyRuntimeExecutableAndFontBackedUp": true,
+  "headerMetadataVariantAccepted": true,
+  "modifiedLoadedCodeRejected": true,
+  "truncatedExecutableRejected": true,
+  "corruptAssetRejected": true,
+  "damagedPayloadRejected": true,
+  "physicalConsoleTested": false
+}

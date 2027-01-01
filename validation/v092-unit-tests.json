@@ -1,0 +1,13 @@
+{
+  "tournament091_tests": "passed (asan+ubsan): the v0.91 tournament model suite (brackets 2..32, series, league scoring, playoffs, teams, names/palette, TOR2 round trips, corruption rejection, migration, simulations) with the v0.92 hashing",
+  "tournament090_tests": "passed (asan+ubsan; v0.90 model kept for migration)",
+  "v092_tests": "passed (asan+ubsan): block-linear tile agreement for heights 1..4096 (only 6,7,8 change; 64x8 old layout 384/512 texels wrong, new 0; round trips for 15 heights x 4 widths), 60 seed pairs with independent simulated results, 2640 random arena picks uniform over 11 arenas with 0 back-to-back repeats, log checkpoint ordering and RAM overflow",
+  "v092_host_menu_tests": "passed (asan+ubsan): production DrawHostMenu over the installed game files - SAVE PROFILES, OPTIONS (two pages) with burst and button icons, the plain storage-error variant; quads on screen, UVs inside the 512x256 font sheet",
+  "menu_style_calibration": "tests/tour_ui_preview.cpp scene 'fight' rebuilds the original FIGHT SETTINGS screen: every text width/height/position within 1 percent of the original capture (docs/V092_REPORT.md section 4)",
+  "face_patch_finder": "v0.92 sites 0x57A4C/0x57A54/0x57A68/0x57A88 (ubfx #1, sbfx #0, ubfx #2, ubfx #3 on x1; PS2 mapping swaps 1<->0 and 2<->3, verified by disassembly of the final ELF); registered as v092-power-bar-tournament-polish",
+  "setup_core": "validation/v092-setup-core.json (fresh installs both layouts, v0.91 upgrade, verify-only) on the shipped Setup-WOTW.exe's own table and payload",
+  "manual_migration": "validation/v092-migration.json (tests/v090_migration_tests.py with the v0.92 runtime; v0.81 runtime as the older payload)",
+  "candidate_controls_tests": "not run: the unicorn Python package is not installable in this offline environment",
+  "audio_tests": "not rerun: audio sources unchanged since v0.91 (git diff v0.91.0-rc -- source/runtime/snd is empty)",
+  "hardware_verified": false
+}

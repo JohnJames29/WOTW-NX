@@ -1,0 +1,36 @@
+{
+  "file": "Setup-WOTW.exe",
+  "bytes": 9386496,
+  "sha256": "4c137d89c3fa58cf3a962fa4a364d22f8e703166fcf0f2aa1a6153aecce3e758",
+  "base_sha256": "9cb6bee53ac1551ba52b0e30e737f21caadc401bbbb58055e06d805b396bfeb2",
+  "version": "0.92.0",
+  "installer_program": "v0.81 build of tools/windows_setup (unchanged code)",
+  "payload_runtime_sha256": "6b79dc5e1af2953c35e467f2f71d90f86639da3083dda9a3ff21b1f49a6718d1",
+  "payload_settings_sha256": "4f4c36fc7deec0d9049899bd8e077072b4869bc2b95f8edc29f593c4be0761b7",
+  "payload_guide_sha256": "7036058419b4e8854da76ec1b6a82fd84a5c0b74ac77ee355380a1e160860ef3",
+  "runtime_table": [
+    {
+      "retired_ps2_sha256": "94cc8cc178a0f2bb6f315314683fd162f198a845b51f9f6394f5424cdf089c8a",
+      "now": "v092-power-bar-tournament-polish",
+      "size": 7852032
+    },
+    {
+      "retired_ps2_sha256": "3756ef7abed932b1921e404ed283b78e6f6a4aa49da60a7f39925cafbdc48725",
+      "now": "v091-tournament-refinement",
+      "size": 7819264
+    },
+    {
+      "retired_ps2_sha256": "bcfb7df5e611fa14fa0a3a761a2f042b0f4f0cf8540d21a172662c843231fc1e",
+      "now": "v090-performance-deko3d-tournaments",
+      "size": 7667712
+    }
+  ],
+  "checks": [
+    "payload resources and checksums re-read",
+    "all code/data sections identical except the patched constants",
+    "embedded runtime accepted (PlayStation mapping)",
+    "Switch-controls mapping accepted",
+    "v0.80, v0.81, v0.90, v0.91, v0.92 runtimes recognised for upgrades"
+  ],
+  "windows_execution_tested": false
+}

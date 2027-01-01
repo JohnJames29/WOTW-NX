@@ -1,0 +1,15 @@
+connect 1
+at 1100
+press PLUS
+wait 60
+capture kb_list
+name tom_and_jerry_fan_X<<
+press B
+capture kb1
+wait 15
+capture kb2
+wait 40
+capture kb3
+wait 80
+capture kb_after
+quit

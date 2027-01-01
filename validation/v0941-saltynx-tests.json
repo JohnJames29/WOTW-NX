@@ -1,0 +1,153 @@
+{
+ "test": "tests/saltynx_tests.cpp (model: tests/saltynx_mock/switch.h)",
+ "build": "g++ -std=c++20 -O1 -fsanitize=address,undefined",
+ "source": "source/runtime/platform/saltynx_overlay.cpp (v0.94.1)",
+ "scenarios": [
+  {
+   "scenario": "connect_with_free_session",
+   "passed": true,
+   "log": [
+    "[saltynx] connected page=1 block=1 reused=0 rc=00000000 api=NVN"
+   ]
+  },
+  {
+   "scenario": "not_installed",
+   "passed": true,
+   "log": [
+    "[saltynx] not installed page=0 block=0 reused=0 rc=0000F201 api=NVN"
+   ]
+  },
+  {
+   "scenario": "disabled_in_ini",
+   "passed": true,
+   "log": [
+    "[saltynx] disabled (wotw.ini saltynx=0)"
+   ]
+  },
+  {
+   "scenario": "exhausted_lend_and_restore",
+   "passed": true,
+   "log": [
+    "[saltynx] out of sessions (rc=00010801 sessions=1/1): lending sm:",
+    "[saltynx] sm: restored attempts=1 waitedUs=0 sessions=1/1",
+    "[saltynx] connected page=1 block=1 reused=0 rc=00000000 api=NVN"
+   ]
+  },
+  {
+   "scenario": "exhausted_saltynx_closes_late",
+   "passed": true,
+   "log": [
+    "[saltynx] out of sessions (rc=00010801 sessions=1/1): lending sm:",
+    "[saltynx] sm: restored attempts=6 waitedUs=5000 sessions=1/1",
+    "[saltynx] connected page=1 block=1 reused=0 rc=00000000 api=NVN"
+   ]
+  },
+  {
+   "scenario": "port_busy_no_lend",
+   "passed": true,
+   "log": [
+    "[saltynx] not reachable page=0 block=0 reused=0 rc=00000E01 api=NVN"
+   ]
+  },
+  {
+   "scenario": "exhausted_connect_fails_after_lend",
+   "passed": true,
+   "log": [
+    "[saltynx] out of sessions (rc=00010801 sessions=1/1): lending sm:",
+    "[saltynx] sm: restored attempts=1 waitedUs=0 sessions=1/1",
+    "[saltynx] not reachable page=0 block=0 reused=0 rc=00000E01 api=NVN"
+   ]
+  },
+  {
+   "scenario": "exhausted_shared_sm",
+   "passed": true,
+   "log": [
+    "[saltynx] out of sessions (rc=00010801 sessions=1/1): lending sm:",
+    "[saltynx] sm: is shared (libnx count > 1); not released",
+    "[saltynx] not reachable page=0 block=0 reused=0 rc=00010801 api=NVN"
+   ]
+  },
+  {
+   "scenario": "exhausted_sm_not_open",
+   "passed": true,
+   "log": [
+    "[saltynx] out of sessions (rc=00010801 sessions=1/1): lending sm:",
+    "[saltynx] sm: not open; nothing to lend",
+    "[saltynx] not reachable page=0 block=0 reused=0 rc=00010801 api=NVN"
+   ]
+  },
+  {
+   "scenario": "exhausted_page_handle_fails",
+   "passed": true,
+   "log": [
+    "[saltynx] out of sessions (rc=00010801 sessions=1/1): lending sm:",
+    "[saltynx] sm: restored attempts=1 waitedUs=0 sessions=1/1",
+    "[saltynx] connected page=0 block=0 reused=0 rc=0000F601 api=NVN"
+   ]
+  },
+  {
+   "scenario": "exhausted_map_fails",
+   "passed": true,
+   "log": [
+    "[saltynx] out of sessions (rc=00010801 sessions=1/1): lending sm:",
+    "[saltynx] sm: restored attempts=1 waitedUs=0 sessions=1/1",
+    "[saltynx] connected page=0 block=0 reused=0 rc=0000CA01 api=NVN"
+   ]
+  },
+  {
+   "scenario": "exhausted_reserve_fails",
+   "passed": true,
+   "log": [
+    "[saltynx] out of sessions (rc=00010801 sessions=1/1): lending sm:",
+    "[saltynx] sm: restored attempts=1 waitedUs=0 sessions=1/1",
+    "[saltynx] connected page=1 block=0 reused=0 rc=0000F601 api=NVN"
+   ]
+  },
+  {
+   "scenario": "exhausted_reuse_block",
+   "passed": true,
+   "log": [
+    "[saltynx] out of sessions (rc=00010801 sessions=1/1): lending sm:",
+    "[saltynx] sm: restored attempts=1 waitedUs=0 sessions=1/1",
+    "[saltynx] connected page=1 block=1 reused=1 rc=00000000 api=NVN"
+   ]
+  },
+  {
+   "scenario": "unhinted_resource_limit_svcs",
+   "passed": true,
+   "log": [
+    "[saltynx] out of sessions (rc=00010801 sessions=unknown): lending sm:",
+    "[saltynx] sm: restored attempts=1 waitedUs=0 sessions=unknown",
+    "[saltynx] connected page=1 block=1 reused=0 rc=00000000 api=NVN"
+   ]
+  },
+  {
+   "scenario": "late_retry_never_lends",
+   "passed": true,
+   "log": [
+    "[saltynx] not installed page=0 block=0 reused=0 rc=0000F201 api=NVN",
+    "[saltynx] block reserved later rc=00000000"
+   ]
+  },
+  {
+   "scenario": "saltynx_never_closes",
+   "passed": true,
+   "log": [
+    "[saltynx] out of sessions (rc=00010801 sessions=1/1): lending sm:",
+    "[saltynx] ERROR sm: not restored rc=00010801 attempts=1001 waitedUs=1000000 sessions=1/1",
+    "[saltynx] connected page=1 block=1 reused=0 rc=00000000 api=NVN"
+   ]
+  }
+ ],
+ "passed": true,
+ "v0940_source_reproduction": {
+  "passed": true,
+  "log": [
+   "--- v0940_reproduction",
+   "[saltynx] sm reopen rc=00010801",
+   "[saltynx] connected page=1 block=1 reused=0 rc=00000000 api=NVN"
+  ],
+  "checks": "connected, sm: inactive afterwards, later service request 0xE401, sm: reconnect attempted with the SaltySD session open"
+ },
+ "hardware_verified": false
+}

@@ -1,0 +1,68 @@
+# Tournament: Elimination 4, 1 player who wins both matches (opponent health poked low before time-out).
+connect 1
+at 1100
+press PLUS
+wait 60
+press B
+wait 150
+press B
+wait 90
+press B
+wait 90
+poke 16A245:01010101010101010101010101
+poke 16A23A:0101010101010101010101
+wait 2
+press DOWN
+wait 30
+press DOWN
+wait 30
+press B
+wait 60
+press B
+wait 30
+press RIGHT
+wait 20
+press DOWN
+wait 20
+press DOWN
+wait 20
+press DOWN
+wait 20
+press DOWN
+wait 20
+press DOWN
+wait 20
+press B
+wait 30
+press DOWN
+wait 20
+press B
+wait 4
+capture hubA
+wait 30
+capture hub0
+press B
+wait 400
+capture fight1
+mash 7 300
+poke *15C470C+4E0+7080+559C:0000803F
+poke 15C4710:0E150000
+mash 8 100
+wait 700
+capture hub1
+press B
+wait 60
+capture hub2
+press B
+wait 400
+capture fight2
+mash 9 300
+poke *15C470C+4E0+7080+559C:0000803F
+poke 15C4710:0E150000
+mash 10 100
+wait 700
+capture champ
+press B
+wait 60
+capture menu
+quit

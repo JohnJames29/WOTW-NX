@@ -1,0 +1,238 @@
+{
+  "kind": "qemu harness, software deko3d model",
+  "harness_elf_sha256": "502c87545bcc78dd98237bc83da16df2a716121f930399f9a1298bc407b5696f",
+  "runs": [
+    {
+      "rc": "0",
+      "frames": "4419",
+      "secs": "155",
+      "dkErrors": "0",
+      "results": "1",
+      "warnings": "0",
+      "crash": "",
+      "scenario": "t91_elim8"
+    },
+    {
+      "rc": "0",
+      "frames": "4788",
+      "secs": "133",
+      "dkErrors": "0",
+      "results": "0",
+      "warnings": "0",
+      "crash": "",
+      "scenario": "t91_ko"
+    },
+    {
+      "rc": "0",
+      "frames": "6151",
+      "secs": "171",
+      "dkErrors": "0",
+      "results": "1",
+      "warnings": "0",
+      "crash": "",
+      "scenario": "t91_draw"
+    },
+    {
+      "rc": "0",
+      "frames": "4417",
+      "secs": "119",
+      "dkErrors": "0",
+      "results": "2",
+      "warnings": "0",
+      "crash": "",
+      "scenario": "t91_team"
+    },
+    {
+      "rc": "0",
+      "frames": "4453",
+      "secs": "115",
+      "dkErrors": "0",
+      "results": "2",
+      "warnings": "0",
+      "crash": "",
+      "scenario": "t91_tag"
+    },
+    {
+      "rc": "0",
+      "frames": "4331",
+      "secs": "99",
+      "dkErrors": "0",
+      "results": "1",
+      "warnings": "0",
+      "crash": "",
+      "scenario": "t91_names"
+    },
+    {
+      "rc": "0",
+      "frames": "3534",
+      "secs": "89",
+      "dkErrors": "0",
+      "results": "0",
+      "warnings": "0",
+      "crash": "",
+      "scenario": "t91_skins"
+    },
+    {
+      "rc": "0",
+      "frames": "2286",
+      "secs": "41",
+      "dkErrors": "0",
+      "results": "0",
+      "warnings": "0",
+      "crash": "",
+      "scenario": "t91_classic"
+    },
+    {
+      "rc": "0",
+      "frames": "2802",
+      "secs": "50",
+      "dkErrors": "0",
+      "results": "1",
+      "warnings": "0",
+      "crash": "",
+      "scenario": "t91_league"
+    },
+    {
+      "rc": "0",
+      "frames": "4665",
+      "secs": "94",
+      "dkErrors": "0",
+      "results": "0",
+      "warnings": "0",
+      "crash": "",
+      "scenario": "t91_roster32"
+    },
+    {
+      "rc": "0",
+      "frames": "4122",
+      "secs": "80",
+      "dkErrors": "0",
+      "results": "0",
+      "warnings": "0",
+      "crash": "",
+      "scenario": "t91_watch"
+    },
+    {
+      "rc": "0",
+      "frames": "3411",
+      "secs": "100",
+      "dkErrors": "0",
+      "results": "0",
+      "warnings": "0",
+      "crash": "",
+      "scenario": "r_ffa"
+    },
+    {
+      "rc": "0",
+      "frames": "1943",
+      "secs": "49",
+      "dkErrors": "0",
+      "results": "0",
+      "warnings": "0",
+      "crash": "",
+      "scenario": "r_teamplayoff"
+    },
+    {
+      "rc": "0",
+      "frames": "2650",
+      "secs": "115",
+      "dkErrors": "0",
+      "results": "0",
+      "warnings": "0",
+      "crash": "",
+      "scenario": "r_elim32"
+    },
+    {
+      "rc": "0",
+      "frames": "3337",
+      "secs": "92",
+      "dkErrors": "0",
+      "results": "1",
+      "warnings": "0",
+      "crash": "",
+      "scenario": "r_hotseat"
+    },
+    {
+      "rc": "0",
+      "frames": "3674",
+      "secs": "82",
+      "dkErrors": "0",
+      "results": "0",
+      "warnings": "0",
+      "crash": "",
+      "scenario": "r_series"
+    },
+    {
+      "rc": "0",
+      "frames": "4419",
+      "secs": "159",
+      "dkErrors": "0",
+      "results": "1",
+      "warnings": "0",
+      "crash": "",
+      "scenario": "t91_music"
+    },
+    {
+      "rc": "0",
+      "frames": "2650",
+      "secs": "49",
+      "dkErrors": "0",
+      "results": "0",
+      "warnings": "0",
+      "crash": "",
+      "scenario": "r_elim32_720"
+    },
+    {
+      "rc": "0",
+      "frames": "5102",
+      "secs": "106",
+      "dkErrors": "0",
+      "results": "0",
+      "warnings": "0",
+      "crash": "",
+      "scenario": "g_ice4"
+    },
+    {
+      "rc": "0",
+      "frames": "4972",
+      "secs": "94",
+      "dkErrors": "0",
+      "results": "0",
+      "warnings": "0",
+      "crash": "",
+      "scenario": "g_desert4"
+    },
+    {
+      "rc": "0",
+      "frames": "5685",
+      "secs": "121",
+      "dkErrors": "0",
+      "results": "0",
+      "warnings": "0",
+      "crash": "",
+      "scenario": "g_chal_win1"
+    },
+    {
+      "rc": "0",
+      "frames": "4354",
+      "secs": "71",
+      "dkErrors": "0",
+      "results": "0",
+      "warnings": "0",
+      "crash": "",
+      "scenario": "g_quick_end2"
+    },
+    {
+      "rc": "0",
+      "frames": "4521",
+      "secs": "80",
+      "dkErrors": "0",
+      "results": "0",
+      "warnings": "0",
+      "crash": "",
+      "scenario": "g_dock_ice"
+    }
+  ],
+  "watch_rerun": "t91_watch2: CPU-only watched match, drawn round -> series, prompt held then continued",
+  "hardware_verified": false
+}

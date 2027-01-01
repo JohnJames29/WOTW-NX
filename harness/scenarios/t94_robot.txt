@@ -1,0 +1,160 @@
+connect 1
+at 1100
+press PLUS
+wait 60
+press B
+wait 150
+press B
+wait 90
+wait 26
+poke 16A245:01010101010101010101010101
+poke 16A23A:0101010101010101010101
+wait 2
+press DOWN
+wait 30
+press B
+wait 90
+poke *15C470C+4D4*+30*+2DD8:00
+poke *15C470C+4D4*+30*+31E8:00
+poke *15C470C+4D4*+4AF:00
+poke *15C470C+4D4*+4A8:02
+poke *15C470C+4D4*+30*+2E5C:01
+poke *15C470C+4D4*+30*+326C:01
+poke *15C470C+4D4*+4C6:09
+poke *15C470C+4D4*+4BF:05
+poke *15C470C+4D4*+30*+2EE0:02
+poke *15C470C+4D4*+30*+32F0:02
+poke *15C470C+4D4*+4DD:00
+poke *15C470C+4D4*+4D6:00
+poke *15C470C+4D4*+30*+2F64:02
+poke *15C470C+4D4*+30*+3374:03
+poke *15C470C+4D4*+4F4:00
+poke *15C470C+4D4*+4ED:00
+poke 16A264:FFFFFFFF
+poke *15C470C+4D4*+501:00
+wait 10
+press PLUS
+wait 150
+press B
+wait 400
+poke *15C470C+5A7C:0000C842
+mashc 1200 50
+capture rc00
+poke *15C470C+5A7C:0000C842
+mashc 1201 50
+capture rc01
+poke *15C470C+5A7C:0000C842
+mashc 1202 50
+capture rc02
+poke *15C470C+5A7C:0000C842
+mashc 1203 50
+capture rc03
+poke *15C470C+5A7C:0000C842
+mashc 1204 50
+capture rc04
+poke *15C470C+5A7C:0000C842
+mashc 1205 50
+capture rc05
+poke *15C470C+5A7C:0000C842
+mashc 1206 50
+capture rc06
+poke *15C470C+5A7C:0000C842
+mashc 1207 50
+capture rc07
+poke *15C470C+5A7C:0000C842
+mashc 1208 50
+capture rc08
+poke *15C470C+5A7C:0000C842
+mashc 1209 50
+capture rc09
+poke *15C470C+5A7C:0000C842
+mashc 1210 50
+capture rc10
+poke *15C470C+5A7C:0000C842
+mashc 1211 50
+capture rc11
+poke *15C470C+5A7C:0000C842
+mashc 1212 50
+capture rc12
+poke *15C470C+5A7C:0000C842
+mashc 1213 50
+capture rc13
+poke *15C470C+5A7C:0000C842
+mashc 1214 50
+capture rc14
+poke *15C470C+5A7C:0000C842
+mashc 1215 50
+capture rc15
+poke *15C470C+5A7C:0000C842
+mashc 1216 50
+capture rc16
+poke *15C470C+5A7C:0000C842
+mashc 1217 50
+capture rc17
+poke *15C470C+5A7C:0000C842
+mashc 1218 50
+capture rc18
+poke *15C470C+5A7C:0000C842
+mashc 1219 50
+capture rc19
+poke *15C470C+5A7C:0000C842
+mashc 1220 50
+capture rc20
+poke *15C470C+5A7C:0000C842
+mashc 1221 50
+capture rc21
+poke *15C470C+5A7C:0000C842
+mashc 1222 50
+capture rc22
+poke *15C470C+5A7C:0000C842
+mashc 1223 50
+capture rc23
+poke *15C470C+5A7C:0000C842
+mashc 1224 50
+capture rc24
+poke *15C470C+5A7C:0000C842
+mashc 1225 50
+capture rc25
+poke *15C470C+5A7C:0000C842
+mashc 1226 50
+capture rc26
+poke *15C470C+5A7C:0000C842
+mashc 1227 50
+capture rc27
+poke *15C470C+5A7C:0000C842
+mashc 1228 50
+capture rc28
+poke *15C470C+5A7C:0000C842
+mashc 1229 50
+capture rc29
+poke *15C470C+5A7C:0000C842
+mashc 1230 50
+capture rc30
+poke *15C470C+5A7C:0000C842
+mashc 1231 50
+capture rc31
+poke *15C470C+5A7C:0000C842
+mashc 1232 50
+capture rc32
+poke *15C470C+5A7C:0000C842
+mashc 1233 50
+capture rc33
+poke *15C470C+5A7C:0000C842
+mashc 1234 50
+capture rc34
+poke *15C470C+5A7C:0000C842
+mashc 1235 50
+capture rc35
+poke *15C470C+5A7C:0000C842
+mashc 1236 50
+capture rc36
+poke *15C470C+5A7C:0000C842
+mashc 1237 50
+capture rc37
+poke *15C470C+5A7C:0000C842
+mashc 1238 50
+capture rc38
+poke *15C470C+5A7C:0000C842
+mashc 1239 50
+capture rc39
+quit

@@ -1,0 +1,142 @@
+{
+  "candidate": "v0.90.0",
+  "switch_nro_sha256": "a8ffd4e039324512eed60fc2e21dee82b71389c612c05498544bff1f74a089a3",
+  "harness_elf_sha256": {
+    "F1": "9c3a3964254cb449c2fef1b897e1ecc83102fbf8e0145669cc6ff668e8d43202",
+    "F2": "d5df47c4673c3e22371d7148fdcc76811b67eb194dc577d513185dbd31c2df35",
+    "F3_final_source": "59dfaf3ae7f8ad17ec63eedbcfabf44bc901ba2e32fa936257ce4f2233fc1e5a",
+    "V2_real_deko3d_debug": "500628083c748fde796d4918367fec23df7c8272d22acafe095d3981fd914b3c"
+  },
+  "note": "F3 is built from the final source (F1/F2 differ only in diagnostics, the deko3d debug callback and the harness-only self-test). V2 is the same source linked against the real deko3d 0.5.0 debug library.",
+  "frame_identity": {
+    "ice4_deko3d_kernels_on_F1": {
+      "frames": 5104,
+      "differing": 0
+    },
+    "desert4_deko3d_kernels_on_F1": {
+      "frames": 4974,
+      "differing": 0
+    },
+    "desert4_deko3d_kernels_off_F1": {
+      "frames": 4974,
+      "differing": 0
+    },
+    "ice4_gles_vs_v081_F1": {
+      "frames": 5104,
+      "differing": 0
+    },
+    "ice4_jit_cache_16MiB_retry_F2": {
+      "frames": 5104,
+      "differing": 0
+    },
+    "ice4_profiled_F2": {
+      "frames": 5104,
+      "differing": 0
+    },
+    "desert4_profiled_F2": {
+      "frames": 4974,
+      "differing": 0
+    },
+    "desert4_v081_profiled": {
+      "frames": 4974,
+      "differing": 0
+    },
+    "ice4_deko3d_final_F3": {
+      "frames": 5104,
+      "differing": 0
+    },
+    "desert4_deko3d_final_F3": {
+      "frames": 4974,
+      "differing": 0
+    }
+  },
+  "arena_sweep_kernels_on_vs_off_F1": [
+    "a00 arena=0 frames compared 3603 (a=3603 b=3603) differing=0 first_diff_frame=- rtt=0 rc=0 frames=3603 secs=46",
+    "a01 arena=11 frames compared 3649 (a=3649 b=3649) differing=0 first_diff_frame=- rtt=0 rc=0 frames=3649 secs=52",
+    "a02 arena=9 frames compared 3695 (a=3695 b=3695) differing=0 first_diff_frame=- rtt=0 rc=0 frames=3695 secs=50",
+    "a03 arena=8 frames compared 3741 (a=3741 b=3741) differing=0 first_diff_frame=- rtt=0 rc=0 frames=3741 secs=54",
+    "a04 arena=7 frames compared 3787 (a=3787 b=3787) differing=0 first_diff_frame=- rtt=0 rc=0 frames=3787 secs=43",
+    "a05 arena=6 frames compared 3833 (a=3833 b=3833) differing=0 first_diff_frame=- rtt=0 rc=0 frames=3833 secs=78",
+    "a06 arena=5 frames compared 3879 (a=3879 b=3879) differing=0 first_diff_frame=- rtt=0 rc=0 frames=3879 secs=75",
+    "a07 arena=4 frames compared 3925 (a=3925 b=3925) differing=0 first_diff_frame=- rtt=0 rc=0 frames=3925 secs=55",
+    "a08 arena=3 frames compared 3971 (a=3971 b=3971) differing=0 first_diff_frame=- rtt=0 rc=0 frames=3971 secs=56",
+    "a09 arena=2 frames compared 4017 (a=4017 b=4017) differing=0 first_diff_frame=- rtt=0 rc=0 frames=4017 secs=49",
+    "a10 arena=1 frames compared 4063 (a=4063 b=4063) differing=0 first_diff_frame=- rtt=0 rc=0 frames=4063 secs=52",
+    "a11 arena=0 frames compared 4109 (a=4109 b=4109) differing=0 first_diff_frame=- rtt=0 rc=0 frames=4109 secs=50",
+    "a12 arena=11 frames compared 4155 (a=4155 b=4155) differing=0 first_diff_frame=- rtt=0 rc=0 frames=4155 secs=54",
+    "a13 arena=9 frames compared 4201 (a=4201 b=4201) differing=0 first_diff_frame=- rtt=0 rc=0 frames=4201 secs=51"
+  ],
+  "kernel_selftest_F2": [
+    "[kernel-selftest] trials=300000 rayplane pass=65932 refused=9348 pointtri pass=66003 refused=8585 edges pass=53134 refused=22231 raycast pass=66885 (hits 22093) refused=7882 FAIL=0",
+    "[kernel-selftest] result=0"
+  ],
+  "dock_switch_F1": [
+    "[dk] ready output=1920x1080 scene=1920x1080 scale=100 frames=2 swap=3",
+    "[dk] output mode 0 -> 1280x720 scene 1280x720",
+    "[dk] output mode 1 -> 1920x1080 scene 1920x1080",
+    "[dk] output mode 0 -> 1280x720 scene 1280x720",
+    "[dk] output mode 1 -> 1920x1080 scene 1920x1080",
+    "[dk] output mode 0 -> 1280x720 scene 1280x720"
+  ],
+  "tournaments_F2": [
+    "tour_elim4 rc=0 frames=5946 secs=95  24 finished champion=ROBOT CAT (CPU);",
+    "tour_elim4b rc=0 frames=5541 secs=72  29 finished champion=TOM (P1);",
+    "tour_points2 rc=0 frames=7008 secs=102  33 finished champion=JERRY (P2);",
+    "tour_elim8w rc=0 frames=6672 secs=108  35",
+    "tour_pause rc=0 frames=4704 secs=74  14",
+    "tour_save rc=0 frames=2736 secs=31  9",
+    "quick_end2 rc=0 frames=4354 secs=69  1",
+    "tour_resume rc=0 frames=1930 secs=15  1",
+    "done",
+    "tour_resume (RESUME preselected) rerun: [tournament] f=1185 profile=1 checked=1 saved=1 format=1 played=0/3; [tournament] f=1706 controller pairing humans=1; [tournament] f=1791 launch requested match=0 SPIKE (P1)  VS  ROBOT CAT (CPU)  -  THE SCRAPYARD; [tournament] f=1792 commit original slot setup match=0 teams=0/3 slots=0/1; [tournament] f=1792 launching match=0 arena=3 (THE SCRAPYARD); [tournament] f=1805 match built match=0 cpuLevel=EXTREME",
+    "tour_elim4b on GLES: [tournament] f=5454 finished champion=TOM (P1)"
+  ],
+  "challenge_long_F2": {
+    "F2_chal_long": {
+      "frames": 93464,
+      "challenge_matches": 5,
+      "allocation_failures": 0,
+      "dk_last": "[dk] shutdown frames=93464 draws=11131322 uniformPushes=965784 stateBinds=1240157 ringPeak=6558KB texUploads=1243 texMB=49.9 live=0 targets=0 pool=57/224MB peak=63MB output=1920x1080 scene=1920x1080",
+      "host_heap_first_last_KiB": [
+        "577075",
+        "627172"
+      ],
+      "snd": [
+        "[snd] plays=1233 packets=1560 completed=3042 mixed=74777600 refills=73025 failed=0 lifecycle=912 flushes=5739 drained=0"
+      ],
+      "exit": [
+        "23 PASS=1"
+      ]
+    },
+    "F2_chal_long2": {
+      "frames": 94688,
+      "challenge_matches": 10,
+      "allocation_failures": 0,
+      "dk_last": "[dk] shutdown frames=94688 draws=26664766 uniformPushes=1029993 stateBinds=1398611 ringPeak=6558KB texUploads=3083 texMB=113.7 live=0 targets=0 pool=55/224MB peak=65MB output=1920x1080 scene=1920x1080",
+      "host_heap_first_last_KiB": [
+        "577103",
+        "627195"
+      ],
+      "snd": [
+        "[snd] plays=3447 packets=1699 completed=3171 mixed=75771904 refills=73996 failed=0 lifecycle=2637 flushes=16389 drained=0"
+      ],
+      "exit": [
+        "23 PASS=1"
+      ]
+    }
+  },
+  "passed": true,
+  "ps2_nro_sha256": "9478ee2817f88d40aeaa4a1fbac513d803a90e6895faa4539555f59b2c0f78d8",
+  "real_deko3d_debug_V2": [
+    "ice4 rc=0 frames=5102 secs=86  errors=0",
+    "desert4 rc=0 frames=4972 secs=73  errors=0",
+    "dock_ice rc=0 frames=4521 secs=40  errors=0",
+    "tour_elim4b rc=0 frames=5541 secs=44  errors=0",
+    "tour_points2 rc=0 frames=7008 secs=55  errors=0",
+    "chal_win1 rc=0 frames=5685 secs=69  errors=0",
+    "quick_end2 rc=0 frames=4354 secs=37  errors=0",
+    "ice4 at render_scale=50 with dock switching: errors=0",
+    "backend self-test (6 frames): [dk-selftest] result=1",
+    "submission totals ice4: [dk-real] nv exit: maps=9 mapped=13 kickoffs=12187 gpfifoEntries=42043"
+  ]
+}

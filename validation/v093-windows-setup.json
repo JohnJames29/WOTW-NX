@@ -1,0 +1,96 @@
+{
+  "file": "Setup-WOTW.exe",
+  "bytes": 9846784,
+  "sha256": "7741d06c7e9590edcc56346ddba2730696d9c055da600201c834d235c800ec66",
+  "version": "0.93.0",
+  "build": {
+    "file": "Setup-WOTW.exe",
+    "bytes": 9846784,
+    "sha256": "7741d06c7e9590edcc56346ddba2730696d9c055da600201c834d235c800ec66",
+    "windows_x64": true,
+    "python_runtime_required": false,
+    "prompt_artwork_embedded": true,
+    "retail_game_files_embedded": false,
+    "homebrew_runtime_embedded": true,
+    "homebrew_runtime_sha256": "3307a5264bb60cc9e441c6d9e4c030f70a1966ecbbaeeb81245ee5546a36a833",
+    "settings_and_instructions_embedded": true,
+    "required_game_asset_files": 453,
+    "game_runtime_rebuilt": false,
+    "version": "0.93.0",
+    "homebrew_runtime_layout": "ps2 (mapped to Switch controls on install when chosen)",
+    "source_runtime_sha256": "da749b6a2d5c11600a58e27fe24d53c99b94a2026d71d629b6265083b79f6fb8",
+    "compiler": "clang version 19.1.4 (https://github.com/llvm/llvm-project.git aadaa00de76ed0c4987b97450dd638f63a385bed)"
+  },
+  "reproducible_build": true,
+  "executed_under": "Wine 10 (wine64) on Linux with an Xvfb display",
+  "native_windows_tested": false,
+  "cli_suite": {
+    "passed": true,
+    "setup_invocations": 19,
+    "windows_executable_launched": true,
+    "native_windows_machine_tested": false,
+    "dll_imports": [
+      "bcrypt.dll",
+      "COMCTL32.dll",
+      "SHELL32.dll",
+      "ole32.dll",
+      "api-ms-win-crt-private-l1-1-0.dll",
+      "api-ms-win-crt-runtime-l1-1-0.dll",
+      "api-ms-win-crt-stdio-l1-1-0.dll",
+      "api-ms-win-crt-string-l1-1-0.dll",
+      "api-ms-win-crt-environment-l1-1-0.dll",
+      "api-ms-win-crt-heap-l1-1-0.dll",
+      "GDI32.dll",
+      "USER32.dll",
+      "KERNEL32.dll",
+      "api-ms-win-crt-convert-l1-1-0.dll",
+      "api-ms-win-crt-locale-l1-1-0.dll",
+      "api-ms-win-crt-time-l1-1-0.dll",
+      "api-ms-win-crt-multibyte-l1-1-0.dll",
+      "api-ms-win-crt-math-l1-1-0.dll"
+    ]
+  },
+  "gui_matrix": {
+    "ps2": {
+      "title": "Setup complete",
+      "message": "Switch folder is ready.\n\nC:/out_ps2/switch/wotw_nx\n\nIf you chose a PC folder, copy its switch folder to the SD card root.\nLaunch the game with full memory (title override).\n\nB selects; A goes back; + is Start.",
+      "progress": 100,
+      "export_ok": false,
+      "window_closed": true
+    },
+    "switch": {
+      "title": "Setup complete",
+      "message": "Switch folder is ready.\n\nC:/out_switch/switch/wotw_nx\n\nIf you chose a PC folder, copy its switch folder to the SD card root.\nLaunch the game with full memory (title override).\n\nA selects; B goes back; + is Start.",
+      "progress": 100,
+      "export_ok": false,
+      "window_closed": true
+    },
+    "upgrade": {
+      "title": "Setup complete",
+      "message": "Switch folder is ready.\n\nC:/out_upgrade/switch/wotw_nx\n\nIf you chose a PC folder, copy its switch folder to the SD card root.\nLaunch the game with full memory (title override).\n\nA selects; B goes back; + is Start.",
+      "progress": 100,
+      "export_ok": false,
+      "window_closed": true
+    },
+    "bad": {
+      "title": "Setup failed",
+      "message": "default.xbe is absent. Select the extracted game's root folder, one level above GFX (or game/), and ensure the Xbox executable was extracted.",
+      "progress": 0,
+      "export_ok": true,
+      "window_closed": true
+    }
+  },
+  "gui_outputs": {
+    "switch_code_equals_build": true,
+    "ps2_code_equals_mapped_build": true,
+    "switch_equals_mapped_ps2": true,
+    "upgrade_runtime_is_v093_switch": true,
+    "files_in_switch_folder": 461,
+    "failure_left_output_empty": true,
+    "diagnostics_contain_paths_or_user_names": false,
+    "ps2_runtime_code_sha256": "959a7f4ae636f5a3d9d4f71bfdfb45c04c492dd63453d177b48269f73f6d92d9",
+    "switch_runtime_code_sha256": "3b19f3d347ee671732125b3ffe1236eb7e4c57bf4e966e9ac52030e86421174c",
+    "upgrade_from_v092_preserved_profiles_saves_and_wotw_ini": true
+  },
+  "note": "Wine is not Windows: window layout, fonts and message boxes are Wine renderings. Not run on a Windows PC."
+}

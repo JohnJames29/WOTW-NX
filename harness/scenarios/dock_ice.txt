@@ -1,0 +1,67 @@
+# Dock switching during an Ice fight at render_scale=100 (shipped wotw.ini).
+connect 1
+at 1100
+press PLUS
+wait 60
+press B
+wait 150
+press B
+wait 90
+press B
+wait 90
+poke 16A245:01010101010101010101010101
+poke 16A23A:0101010101010101010101
+wait 2
+press DOWN
+wait 30
+press B
+wait 120
+press PLUS
+wait 120
+press RIGHT
+wait 20
+press RIGHT
+wait 20
+press RIGHT
+wait 20
+press RIGHT
+wait 20
+press RIGHT
+wait 20
+press RIGHT
+wait 20
+press RIGHT
+wait 40
+capture arena
+press B
+wait 200
+press B
+wait 60
+press B
+wait 60
+press B
+wait 60
+press B
+wait 200
+capture fight0_docked
+mash 7 400
+handheld
+wait 5
+capture sw_hh1
+mash 9 400
+capture fight1_handheld
+docked
+wait 5
+capture sw_dk1
+mash 8 400
+capture fight2_docked
+handheld
+wait 1
+docked
+wait 1
+handheld
+wait 3
+capture rapid
+mash 10 300
+capture fight3_handheld
+quit

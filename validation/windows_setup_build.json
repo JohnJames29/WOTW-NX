@@ -1,0 +1,18 @@
+{
+  "file": "Setup-WOTW.exe",
+  "bytes": 10437632,
+  "sha256": "aff4225498442b95ce0a3175fc6ae0e005f8bc3b71cdf3b426858ad516b31e5c",
+  "windows_x64": true,
+  "python_runtime_required": false,
+  "prompt_artwork_embedded": true,
+  "retail_game_files_embedded": false,
+  "homebrew_runtime_embedded": true,
+  "homebrew_runtime_sha256": "496e25b278a4ca1625ac604c4851b2212b92e2dfe259a00cd1f4ebbd8b81287d",
+  "settings_and_instructions_embedded": true,
+  "required_game_asset_files": 453,
+  "game_runtime_rebuilt": false,
+  "version": "0.94.1",
+  "homebrew_runtime_layout": "ps2 (mapped to Switch controls on install when chosen)",
+  "source_runtime_sha256": "c1a5834b860b81e446cf0e07238ba1e0160130bd42f721d03c686456a3176a9f",
+  "compiler": "clang version 19.1.4 (https://github.com/llvm/llvm-project.git aadaa00de76ed0c4987b97450dd638f63a385bed)"
+}

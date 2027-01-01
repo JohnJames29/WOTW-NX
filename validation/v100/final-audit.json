@@ -1,0 +1,74 @@
+{
+  "passed": true,
+  "version": "1.0.0",
+  "publisher": "JohnJames29",
+  "publisher_languages_verified": 12,
+  "runtime_sha256": "6d5d6185fdd3465648c01f80c08d7f89ccca967af97d57814e7bad861657ac79",
+  "runtime_bytes": 50342821,
+  "frozen_build_inputs_verified": true,
+  "original_title_and_cover_icon_unchanged": true,
+  "engine_renderer_audio_byte_identical": {
+    "source/engine": 23,
+    "source/runtime/gfx": 8,
+    "source/runtime/snd": 4
+  },
+  "changed_existing_source_files": [
+    "source/main.cpp",
+    "source/runtime/platform/achievements.inc",
+    "source/runtime/platform/feature_guest.inc",
+    "source/runtime/platform/host_menu.cpp",
+    "source/runtime/platform/host_menu.h",
+    "source/runtime/platform/tour_ui.cpp",
+    "source/runtime/platform/tour_ui.h"
+  ],
+  "pairing_and_assignment_byte_identical": true,
+  "feature_bridge_only_two_title_edits": true,
+  "ai_achievement_earning_profile_storage_unchanged": true,
+  "achievement_page_only_shared_footer_edit": true,
+  "original_prompt_dds_preserved": true,
+  "exact_prompt_fit_preserved": true,
+  "eight_second_crt_pack_unchanged": true,
+  "web_payload_matches_candidate": true,
+  "baseline_release_checksums_verified": 37,
+  "browser_archives": {
+    "chromium": {
+      "crc_ok": true,
+      "assets_byte_identical_to_exe": 453,
+      "runtime_matches_candidate": true,
+      "zip_sha256": "eebcdd30d008a6e4289dc74fdc80fa0b0ac6c85870ad35032da3adaf9c5a244c"
+    },
+    "firefox": {
+      "crc_ok": true,
+      "assets_byte_identical_to_exe": 453,
+      "runtime_matches_candidate": true,
+      "zip_sha256": "eebcdd30d008a6e4289dc74fdc80fa0b0ac6c85870ad35032da3adaf9c5a244c"
+    },
+    "webkit": {
+      "crc_ok": true,
+      "assets_byte_identical_to_exe": 453,
+      "runtime_matches_candidate": true,
+      "zip_sha256": "eebcdd30d008a6e4289dc74fdc80fa0b0ac6c85870ad35032da3adaf9c5a244c"
+    },
+    "xiso": {
+      "crc_ok": true,
+      "assets_byte_identical_to_exe": 453,
+      "runtime_matches_candidate": true,
+      "zip_sha256": "eebcdd30d008a6e4289dc74fdc80fa0b0ac6c85870ad35032da3adaf9c5a244c"
+    },
+    "update": {
+      "crc_ok": true,
+      "assets_byte_identical_to_exe": 453,
+      "runtime_matches_candidate": true,
+      "zip_sha256": "7d348ee4fc52db2f98a768546e0a2ef3d2bad4b0cf9d98c480697c6e2259d2bc"
+    }
+  },
+  "authoritative_title_text": "PRESS + / A",
+  "static_cover": "original LOAD_ENB/LENB, unchanged pixels",
+  "port_loading_animation": false,
+  "one_shot_handoff": true,
+  "achievement_footer_matches_profiles_settings": true,
+  "idle_A_uses_original_Start": true,
+  "physical_switch_accessed": false,
+  "published_tagged_deployed": false,
+  "approval_pending": true
+}

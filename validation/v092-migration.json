@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "cases": 7,
+  "both_layouts": true,
+  "legacy_and_fixed_folder": true,
+  "four_slot_data_and_legacy_saves_preserved": true,
+  "repeated_upgrade_and_failure_checked": true,
+  "one_active_launcher": true,
+  "old_runtime_rejected_as_update": true,
+  "v090_settings_applied_with_backup": true,
+  "runtime_sha256": "6ba545248f55da9abc22a4045e8e5b87bf19b4d48a9d04d240f320574f421324",
+  "hardware_verified": false
+}

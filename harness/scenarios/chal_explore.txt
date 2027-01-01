@@ -1,0 +1,33 @@
+# Explore Challenge Mode entry from the main menu (item 0).
+connect 1
+at 1100
+press PLUS
+wait 60
+press B
+wait 150
+press B
+wait 90
+press B
+wait 90
+capture menu
+press B
+wait 120
+capture c1
+press B
+wait 120
+capture c2
+press B
+wait 120
+capture c3
+press B
+wait 200
+capture c4
+press B
+wait 200
+capture c5
+press B
+wait 400
+capture c6
+mash 3 600
+capture c7
+quit

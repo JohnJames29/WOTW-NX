@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "candidate_nro_sha256": "a8ffd4e039324512eed60fc2e21dee82b71389c612c05498544bff1f74a089a3",
+  "rebuild_nro_sha256": "aa62590f6db215600bccedb87971b60273993aab19129f4e64ae4bf80220c880",
+  "differing_bytes": 40,
+  "differences": "GNU build-id only (NRO module id at 0x40 and the build-id note); all code and data identical",
+  "source": "WOTW-NX-v0.90.0-source.zip extracted to a fresh directory plus the locally generated private translation",
+  "translation_units": 76
+}
